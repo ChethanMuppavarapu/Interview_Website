@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn Python for AI and Machine Learning — complete guide covering NumPy, Pandas, Matplotlib, Scikit-learn, PyTorch basics. Free tutorials with code examples." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://aiprephub.com/pages/python-for-ai.html" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <title>Python for AI & Machine Learning — Complete Guide | AI Prep Hub</title>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="navbar">
+  <nav class="nav-container">
+    <a href="/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
+      <li><a href="/pages/python-for-ai.html" class="nav-link" aria-current="page">Python for AI</a></li>
+      <li><a href="/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
+      <li><a href="/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main-content">
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-hidden="true">›</li><li aria-current="page">Python for AI</li></ol>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">🐍 Python for AI & Machine Learning</h1>
+      <p class="page-subtitle">From Python fundamentals to advanced AI libraries — a structured, hands-on learning path for AI engineers and data scientists.</p>
+    </div>
+  </section>
+
+  <div class="container py-page-container">
+    <div class="py-layout">
+
+      <!-- SIDEBAR NAV -->
+      <nav class="py-sidebar" aria-label="Python topics navigation">
+        <h2 class="sidebar-heading">Topics</h2>
+        <ul class="py-topic-list">
+          <li><a href="#fundamentals" class="py-link active">🏁 Fundamentals</a></li>
+          <li><a href="#numpy" class="py-link">🔢 NumPy</a></li>
+          <li><a href="#pandas" class="py-link">🐼 Pandas</a></li>
+          <li><a href="#matplotlib" class="py-link">📊 Matplotlib</a></li>
+          <li><a href="#sklearn" class="py-link">🤖 Scikit-learn</a></li>
+          <li><a href="#pytorch" class="py-link">🔥 PyTorch Basics</a></li>
+          <li><a href="#interview-tips" class="py-link">🎯 Interview Tips</a></li>
+        </ul>
+        <div class="sidebar-cta">
+          <p>Practice Python interview questions</p>
+          <a href="/pages/interview-questions.html?topic=python" class="btn btn-primary" style="width:100%;text-align:center;margin-top:.5rem;">Python Q&A →</a>
+        </div>
+      </nav>
+
+      <!-- MAIN CONTENT -->
+      <div class="py-main">
+
+        <!-- FUNDAMENTALS -->
+        <section id="fundamentals" class="py-section" aria-labelledby="fundamentals-heading">
+          <h2 id="fundamentals-heading" class="py-section-title">🏁 Python Fundamentals for AI</h2>
+          <p class="py-section-intro">Before diving into ML libraries, you need a solid Python foundation. Here are the key concepts every AI practitioner must know.</p>
+
+          <div class="concept-card">
+            <h3>List Comprehensions</h3>
+            <p>List comprehensions are syntactic sugar for creating lists — used constantly in data preprocessing.</p>
+            <div class="code-block" aria-label="Python code example">
+              <div class="code-header"><span>Python</span></div>
+              <pre><code># Traditional loop
+squares = []
+for x in range(10):
+    squares.append(x ** 2)
+
+# List comprehension (preferred in AI code)
+squares = [x ** 2 for x in range(10)]
+
+# With condition
+even_squares = [x ** 2 for x in range(10) if x % 2 == 0]
+# [0, 4, 16, 36, 64]
+
+# Nested — flatten a 2D list
+matrix = [[1,2,3],[4,5,6],[7,8,9]]
+flat = [n for row in matrix for n in row]
+# [1, 2, 3, 4, 5, 6, 7, 8, 9]</code></pre>
+            </div>
+          </div>
+
+          <div class="concept-card">
+            <h3>Generators & Iterators</h3>
+            <p>Generators produce values lazily — critical when working with large datasets that don't fit in memory.</p>
+            <div class="code-block">
+              <div class="code-header"><span>Python</span></div>
+              <pre><code># Generator function (uses yield instead of return)
+def data_batch(data, batch_size=32):
+    for i in range(0, len(data), batch_size):
+        yield data[i:i + batch_size]
+
+# Usage — processes data in chunks, not all at once
+for batch in data_batch(large_dataset):
+    train(batch)  # memory-efficient!
+
+# Generator expression
+gen = (x ** 2 for x in range(1_000_000))  # doesn't compute all at once</code></pre>
+            </div>
+          </div>
+
+          <div class="concept-card">
+            <h3>Decorators (used in ML frameworks)</h3>
+            <p>Decorators modify function behavior — used heavily in PyTorch, FastAPI, and ML pipelines.</p>
+            <div class="code-block">
+              <div class="code-header"><span>Python</span></div>
+              <pre><code>import time
+from functools import lru_cache
+
+# Timing decorator — useful for profiling ML code
+def timer(func):
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        result = func(*args, **kwargs)
+        print(f"{func.__name__} took {time.perf_counter()-start:.3f}s")
+        return result
+    return wrapper
+
+@timer
+def train_model(X, y):
+    # ... training code
+    pass
+
+# Memoization — cache expensive computations
+@lru_cache(maxsize=128)
+def compute_feature(x):
+    return expensive_computation(x)</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- NUMPY -->
+        <section id="numpy" class="py-section" aria-labelledby="numpy-heading">
+          <h2 id="numpy-heading" class="py-section-title">🔢 NumPy — Numerical Computing</h2>
+          <p class="py-section-intro">NumPy is the foundation of Python's scientific computing stack. All major ML libraries (Pandas, Scikit-learn, PyTorch) build on NumPy arrays.</p>
+
+          <div class="concept-card">
+            <h3>Array Operations — The Core Skill</h3>
+            <div class="code-block">
+              <div class="code-header"><span>Python</span></div>
+              <pre><code>import numpy as np
+
+# Create arrays
+a = np.array([1, 2, 3, 4, 5])
+matrix = np.array([[1,2,3],[4,5,6],[7,8,9]])
+zeros = np.zeros((3, 4))        # 3x4 array of zeros
+ones = np.ones((2, 2))          # 2x2 array of ones
+rand = np.random.randn(100, 5)  # 100 samples, 5 features (normal dist)
+
+# Shape operations — critical for ML
+print(matrix.shape)      # (3, 3)
+print(matrix.ndim)       # 2
+reshaped = matrix.reshape(1, 9)     # [[1,2,3,4,5,6,7,8,9]]
+transposed = matrix.T               # transpose
+
+# Vectorized math — no Python loops needed!
+b = np.array([10, 20, 30, 40, 50])
+print(a + b)       # [11, 22, 33, 44, 55]
+print(a * 2)       # [2, 4, 6, 8, 10]
+print(np.sqrt(a))  # [1., 1.41, 1.73, 2., 2.23]
+
+# Matrix multiplication
+A = np.random.randn(100, 10)  # 100 samples, 10 features
+B = np.random.randn(10, 5)    # weight matrix
+C = A @ B                     # (100, 5) — @ is matmul operator
+
+# Broadcasting — key ML concept
+X = np.random.randn(1000, 10)  # dataset
+mean = X.mean(axis=0)          # (10,) — mean per feature
+std = X.std(axis=0)            # (10,)
+X_normalized = (X - mean) / std  # broadcast: (1000,10) op (10,)</code></pre>
+            </div>
+          </div>
+
+          <div class="concept-card">
+            <h3>Indexing & Slicing</h3>
+            <div class="code-block">
+              <div class="code-header"><span>Python</span></div>
+              <pre><code>X = np.random.randn(100, 5)  # 100 samples, 5 features
+
+# Basic slicing
+first_10 = X[:10]         # first 10 rows
+col_0 = X[:, 0]           # entire first column
+submatrix = X[10:20, 1:3] # rows 10-19, columns 1-2
+
+# Boolean indexing (used in data filtering)
+mask = X[:, 0] > 0        # bool array where first feature > 0
+positive_rows = X[mask]   # select only those rows
+
+# Fancy indexing
+idx = [0, 5, 10, 99]
+selected = X[idx]         # select specific rows</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANDAS -->
+        <section id="pandas" class="py-section" aria-labelledby="pandas-heading">
+          <h2 id="pandas-heading" class="py-section-title">🐼 Pandas — Data Manipulation</h2>
+          <p class="py-section-intro">Pandas is essential for loading, cleaning, and transforming datasets before feeding them to ML models.</p>
+
+          <div class="concept-card">
+            <h3>Essential Pandas Operations</h3>
+            <div class="code-block">
+              <div class="code-header"><span>Python</span></div>
+              <pre><code>import pandas as pd
+
+# Load data
+df = pd.read_csv('data.csv')
+df = pd.read_json('data.json')
+
+# Explore
+print(df.shape)         # (rows, cols)
+print(df.dtypes)        # column data types
+print(df.describe())    # statistics for numeric cols
+print(df.isnull().sum()) # count missing values per column
+
+# Select & filter
+X = df[['feature1', 'feature2', 'feature3']]  # select columns
+y = df['target']                                # target column
+filtered = df[df['age'] > 25]                  # filter rows
+
+# Handle missing values
+df.dropna(inplace=True)                        # drop rows with NaN
+df['col'].fillna(df['col'].median(), inplace=True)  # fill with median
+
+# Feature engineering
+df['age_squared'] = df['age'] ** 2            # new feature
+df['name_len'] = df['name'].str.len()         # string feature
+
+# GroupBy — common in EDA
+avg_by_category = df.groupby('category')['salary'].mean()
+
+# Apply — custom transformations
+df['normalized'] = df['value'].apply(lambda x: (x - x.min()) / (x.max() - x.min()))
+
+# Train/test split
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCIKIT-LEARN -->
+        <section id="sklearn" class="py-section" aria-labelledby="sklearn-heading">
+          <h2 id="sklearn-heading" class="py-section-title">🤖 Scikit-learn — Machine Learning</h2>
+          <p class="py-section-intro">Scikit-learn provides a consistent API for training and evaluating ML models. Master the Pipeline pattern — it's how production ML code is written.</p>
+
+          <div class="concept-card">
+            <h3>The Scikit-learn Pipeline Pattern</h3>
+            <div class="code-block">
+              <div class="code-header"><span>Python</span></div>
+              <pre><code>from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import cross_val_score
+import numpy as np
+
+# Pipeline: preprocessing + model in one object
+# This prevents data leakage — scaler is fit only on training data
+pipeline = Pipeline([
+    ('scaler', StandardScaler()),          # step 1: normalize features
+    ('classifier', RandomForestClassifier(n_estimators=100, random_state=42))  # step 2: classify
+])
+
+# Cross-validation — reliable performance estimate
+scores = cross_val_score(pipeline, X_train, y_train, cv=5, scoring='f1')
+print(f"F1: {scores.mean():.3f} ± {scores.std():.3f}")
+
+# Train on full training set
+pipeline.fit(X_train, y_train)
+
+# Evaluate
+from sklearn.metrics import classification_report, confusion_matrix
+y_pred = pipeline.predict(X_test)
+print(classification_report(y_test, y_pred))</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- PYTORCH BASICS -->
+        <section id="pytorch" class="py-section" aria-labelledby="pytorch-heading">
+          <h2 id="pytorch-heading" class="py-section-title">🔥 PyTorch Basics</h2>
+          <p class="py-section-intro">PyTorch is the leading deep learning framework used at most top AI companies. These basics are frequently tested in interviews.</p>
+
+          <div class="concept-card">
+            <h3>Tensors & Autograd</h3>
+            <div class="code-block">
+              <div class="code-header"><span>Python</span></div>
+              <pre><code>import torch
+import torch.nn as nn
+
+# Tensors — PyTorch's NumPy arrays with GPU support
+x = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
+x_gpu = x.to('cuda') if torch.cuda.is_available() else x
+
+# Autograd — automatic differentiation
+x = torch.tensor(3.0, requires_grad=True)
+y = x ** 2 + 2 * x + 1  # y = x² + 2x + 1
+y.backward()             # compute dy/dx
+print(x.grad)            # tensor(8.) — dy/dx at x=3 is 2x+2=8
+
+# Simple neural network
+class MLP(nn.Module):
+    def __init__(self, input_dim, hidden_dim, output_dim):
+        super().__init__()
+        self.network = nn.Sequential(
+            nn.Linear(input_dim, hidden_dim),
+            nn.ReLU(),
+            nn.Dropout(0.2),
+            nn.Linear(hidden_dim, output_dim)
+        )
+    
+    def forward(self, x):
+        return self.network(x)
+
+model = MLP(input_dim=784, hidden_dim=256, output_dim=10)  # MNIST classifier
+optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
+criterion = nn.CrossEntropyLoss()
+
+# Training loop template
+for epoch in range(num_epochs):
+    for X_batch, y_batch in dataloader:
+        optimizer.zero_grad()          # clear gradients
+        outputs = model(X_batch)       # forward pass
+        loss = criterion(outputs, y_batch)  # compute loss
+        loss.backward()                # compute gradients
+        optimizer.step()               # update weights</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- INTERVIEW TIPS -->
+        <section id="interview-tips" class="py-section" aria-labelledby="tips-heading">
+          <h2 id="tips-heading" class="py-section-title">🎯 Python Interview Tips for AI Roles</h2>
+          <div class="tips-grid">
+            <div class="tip-card"><span class="tip-icon" aria-hidden="true">✅</span><div><strong>Know complexity</strong><p>Be able to state time/space complexity for list ops, dict lookups, sorting. O(1) dict access is critical to know.</p></div></div>
+            <div class="tip-card"><span class="tip-icon" aria-hidden="true">✅</span><div><strong>Vectorize, don't loop</strong><p>In ML code, Python for-loops over large arrays are slow. Show you prefer NumPy vectorization.</p></div></div>
+            <div class="tip-card"><span class="tip-icon" aria-hidden="true">✅</span><div><strong>Explain memory management</strong><p>Know the difference between shallow and deep copy, and how Python's reference counting works.</p></div></div>
+            <div class="tip-card"><span class="tip-icon" aria-hidden="true">✅</span><div><strong>Use Pipelines</strong><p>Always mention sklearn Pipelines for ML code to show you understand data leakage and production best practices.</p></div></div>
+          </div>
+          <div style="text-align:center;margin-top:2rem;">
+            <a href="/pages/interview-questions.html?topic=python" class="btn btn-primary btn-lg">Practice Python Interview Questions →</a>
+          </div>
+        </section>
+
+      </div><!-- end py-main -->
+    </div><!-- end py-layout -->
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;margin-top:2rem;">
+      <p>© 2025 AI Prep Hub. <a href="/pages/privacy-policy.html">Privacy</a> · <a href="/pages/terms.html">Terms</a> · <a href="/">Home</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.breadcrumb-nav{background:var(--color-bg-secondary);border-bottom:1px solid var(--color-border);padding:.75rem 0}
+.breadcrumb{display:flex;align-items:center;gap:.5rem;max-width:var(--max-width);margin:0 auto;padding:0 1.5rem}
+.breadcrumb a{color:var(--color-text-muted);font-size:.85rem}
+.breadcrumb li:last-child{color:var(--color-text-subtle);font-size:.85rem}
+.page-header{background:var(--color-bg-secondary);padding:3rem 0 2rem;border-bottom:1px solid var(--color-border)}
+.page-title{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;margin-bottom:.75rem}
+.page-subtitle{color:var(--color-text-muted);max-width:680px;font-size:1rem;line-height:1.7}
+.py-page-container{max-width:var(--max-width);margin:0 auto;padding:2rem 1.5rem}
+.py-layout{display:grid;grid-template-columns:220px 1fr;gap:2.5rem;align-items:start}
+.py-sidebar{position:sticky;top:calc(var(--nav-height) + 1rem);background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.25rem}
+.sidebar-heading{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-subtle);margin-bottom:1rem}
+.py-topic-list{display:flex;flex-direction:column;gap:.25rem;margin-bottom:1.5rem}
+.py-link{display:block;padding:.5rem .75rem;border-radius:var(--radius-sm);color:var(--color-text-muted);font-size:.875rem;transition:all .2s;text-decoration:none}
+.py-link:hover,.py-link.active{background:rgba(59,130,246,.12);color:var(--color-primary-light)}
+.sidebar-cta{border-top:1px solid var(--color-border);padding-top:1rem;font-size:.8rem;color:var(--color-text-muted);line-height:1.5}
+.py-section{margin-bottom:3rem;padding-top:1rem}
+.py-section-title{font-size:1.5rem;font-weight:700;margin-bottom:.75rem;border-bottom:1px solid var(--color-border);padding-bottom:.5rem}
+.py-section-intro{color:var(--color-text-muted);font-size:.95rem;line-height:1.7;margin-bottom:1.5rem}
+.concept-card{background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1rem}
+.concept-card h3{font-size:1rem;font-weight:600;margin-bottom:.5rem}
+.concept-card>p{color:var(--color-text-muted);font-size:.875rem;line-height:1.6;margin-bottom:1rem}
+.code-block{background:#0d1526;border:1px solid var(--color-border);border-radius:var(--radius-md);overflow:hidden}
+.code-header{background:rgba(255,255,255,.05);padding:.4rem .875rem;border-bottom:1px solid var(--color-border);font-size:.72rem;color:var(--color-text-subtle);font-family:var(--font-mono)}
+.code-block pre{padding:1rem;margin:0;overflow-x:auto}
+.code-block code{font-family:var(--font-mono);font-size:.82rem;color:#a8d8ff;line-height:1.7;white-space:pre}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.tip-card{background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.25rem;display:flex;gap:.875rem;align-items:flex-start}
+.tip-icon{font-size:1.2rem;flex-shrink:0}
+.tip-card strong{display:block;font-size:.9rem;margin-bottom:.25rem}
+.tip-card p{color:var(--color-text-muted);font-size:.85rem;line-height:1.5;margin:0}
+@media(max-width:768px){.py-layout{grid-template-columns:1fr}.py-sidebar{position:static}}
+</style>
+
+<script>
+// Highlight active section in sidebar on scroll
+const sections = document.querySelectorAll('.py-section');
+const links = document.querySelectorAll('.py-link');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.py-link[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Complete Prompt Engineering guide — learn zero-shot, few-shot, chain-of-thought, RAG, and advanced LLM prompting techniques with practical examples for ChatGPT and Claude."/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://aiprephub.com/pages/prompt-engineering.html"/>
+  <link rel="stylesheet" href="/assets/css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <title>Prompt Engineering Guide — Techniques, Tips & Examples | AI Prep Hub</title>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="navbar">
+  <nav class="nav-container">
+    <a href="/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
+      <li><a href="/pages/prompt-engineering.html" class="nav-link" aria-current="page">Prompt Engineering</a></li>
+      <li><a href="/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
+      <li><a href="/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main-content">
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-hidden="true">›</li><li aria-current="page">Prompt Engineering</li></ol>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">✨ Prompt Engineering</h1>
+      <p class="page-subtitle">Master the art and science of communicating with LLMs. Learn proven techniques for ChatGPT, Claude, Gemini and beyond — from basic prompting to advanced RAG and agents.</p>
+    </div>
+  </section>
+
+  <div class="container pe-container">
+
+    <!-- TECHNIQUE CARDS OVERVIEW -->
+    <div class="pe-overview">
+      <h2 class="section-title" style="margin-bottom:1.5rem;">Core Techniques</h2>
+      <div class="pe-techniques-grid">
+        <a href="#zero-shot" class="pe-technique-card">
+          <span class="pe-badge beginner">Beginner</span>
+          <h3>Zero-Shot</h3>
+          <p>Ask directly without examples</p>
+        </a>
+        <a href="#few-shot" class="pe-technique-card">
+          <span class="pe-badge beginner">Beginner</span>
+          <h3>Few-Shot</h3>
+          <p>Provide examples to guide output</p>
+        </a>
+        <a href="#chain-of-thought" class="pe-technique-card">
+          <span class="pe-badge intermediate">Intermediate</span>
+          <h3>Chain-of-Thought</h3>
+          <p>Make the model reason step-by-step</p>
+        </a>
+        <a href="#role-prompting" class="pe-technique-card">
+          <span class="pe-badge intermediate">Intermediate</span>
+          <h3>Role Prompting</h3>
+          <p>Assign a persona for better output</p>
+        </a>
+        <a href="#rag" class="pe-technique-card">
+          <span class="pe-badge advanced">Advanced</span>
+          <h3>RAG</h3>
+          <p>Retrieve context to ground responses</p>
+        </a>
+        <a href="#function-calling" class="pe-technique-card">
+          <span class="pe-badge advanced">Advanced</span>
+          <h3>Function Calling</h3>
+          <p>Let LLMs call external tools</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- DETAILED SECTIONS -->
+    <div class="pe-sections">
+
+      <section id="zero-shot" class="pe-section">
+        <div class="pe-section-header">
+          <h2>Zero-Shot Prompting</h2>
+          <span class="pe-badge beginner">Beginner</span>
+        </div>
+        <p>Zero-shot prompting asks the model to complete a task without any examples. It relies entirely on the model's pre-trained knowledge.</p>
+
+        <div class="prompt-example">
+          <div class="prompt-label bad">❌ Weak Prompt</div>
+          <div class="prompt-box bad-box">Classify this review.</div>
+        </div>
+        <div class="prompt-example">
+          <div class="prompt-label good">✅ Strong Zero-Shot Prompt</div>
+          <div class="prompt-box good-box">Classify the sentiment of the following product review as "Positive," "Negative," or "Neutral." Respond with only one word.
+
+Review: "The battery life is impressive but the camera quality is disappointing for this price range."</div>
+        </div>
+        <div class="prompt-tip">💡 <strong>Key principle:</strong> Be specific about the task, the format of the output, and any constraints. Vague instructions produce vague results.</div>
+      </section>
+
+      <section id="few-shot" class="pe-section">
+        <div class="pe-section-header">
+          <h2>Few-Shot Prompting</h2>
+          <span class="pe-badge beginner">Beginner</span>
+        </div>
+        <p>Few-shot prompting provides 2–5 input-output examples before your actual question. It's one of the most effective basic techniques, especially for classification and formatting tasks.</p>
+
+        <div class="prompt-example">
+          <div class="prompt-label good">✅ Few-Shot Example</div>
+          <div class="prompt-box good-box">Extract the programming language mentioned in each sentence. Reply with just the language name.
+
+Sentence: "I built a REST API using Python and FastAPI."
+Language: Python
+
+Sentence: "The frontend was developed in TypeScript with React."
+Language: TypeScript
+
+Sentence: "Our ML model is implemented in Julia for performance."
+Language: Julia
+
+Sentence: "We migrated the data pipeline from Perl to Go last quarter."
+Language:</div>
+        </div>
+        <div class="prompt-tip">💡 <strong>Best practices:</strong> Use 3–5 examples. Make examples diverse and representative. Consistent formatting matters — the model follows the pattern you set.</div>
+      </section>
+
+      <section id="chain-of-thought" class="pe-section">
+        <div class="pe-section-header">
+          <h2>Chain-of-Thought (CoT) Prompting</h2>
+          <span class="pe-badge intermediate">Intermediate</span>
+        </div>
+        <p>CoT prompting encourages the model to reason step-by-step before giving a final answer. It dramatically improves accuracy on math, logic, and multi-step reasoning tasks.</p>
+
+        <div class="prompt-example">
+          <div class="prompt-label bad">❌ Without CoT (often wrong on complex problems)</div>
+          <div class="prompt-box bad-box">A store buys apples at $0.50 each and sells them at $0.80. If they sell 200 apples but 30 are returned for a full refund, what's the profit?</div>
+        </div>
+        <div class="prompt-example">
+          <div class="prompt-label good">✅ With Chain-of-Thought</div>
+          <div class="prompt-box good-box">A store buys apples at $0.50 each and sells them at $0.80. If they sell 200 apples but 30 are returned for a full refund, what's the profit?
+
+Let's think through this step by step:</div>
+        </div>
+        <div class="prompt-tip">💡 <strong>Simple trick:</strong> Just adding "Let's think step by step" or "Think through this carefully before answering" can significantly improve accuracy. For complex problems, show an example of step-by-step reasoning (few-shot CoT).</div>
+      </section>
+
+      <section id="role-prompting" class="pe-section">
+        <div class="pe-section-header">
+          <h2>Role & Persona Prompting</h2>
+          <span class="pe-badge intermediate">Intermediate</span>
+        </div>
+        <p>Assigning the model a specific role or persona influences its tone, depth, and perspective. Especially useful in system prompts for AI applications.</p>
+
+        <div class="prompt-example">
+          <div class="prompt-label good">✅ Role Prompt Example</div>
+          <div class="prompt-box good-box">You are an experienced machine learning engineer with 10 years of industry experience at top AI labs. You give practical, opinionated advice based on real-world experience — not just textbook definitions. You always consider production constraints like latency, cost, and maintainability.
+
+User question: Should I use XGBoost or a neural network for a tabular customer churn prediction problem with 50,000 rows?</div>
+        </div>
+        <div class="prompt-tip">💡 <strong>In production apps:</strong> Set the role in the system prompt (not the user message). Be specific about expertise level, communication style, and constraints. Roles work best when they're consistent throughout the conversation.</div>
+      </section>
+
+      <section id="rag" class="pe-section">
+        <div class="pe-section-header">
+          <h2>Retrieval-Augmented Generation (RAG)</h2>
+          <span class="pe-badge advanced">Advanced</span>
+        </div>
+        <p>RAG is a technique where you retrieve relevant information from a knowledge base and include it in the prompt context. It grounds the LLM in factual, up-to-date information and reduces hallucinations.</p>
+
+        <div class="prompt-example">
+          <div class="prompt-label good">✅ RAG Prompt Pattern</div>
+          <div class="prompt-box good-box">You are a helpful assistant. Answer the user's question based ONLY on the provided context. If the context doesn't contain enough information to answer, say "I don't have enough information about this."
+
+Context:
+[RETRIEVED DOCUMENTS INJECTED HERE — e.g., relevant paragraphs from your knowledge base]
+
+---
+User Question: {user_question}</div>
+        </div>
+
+        <div class="rag-flow">
+          <h3>RAG Pipeline</h3>
+          <div class="rag-steps">
+            <div class="rag-step"><div class="rag-num">1</div><div><strong>Embed query</strong><p>Convert user question to a vector embedding</p></div></div>
+            <div class="rag-arrow" aria-hidden="true">→</div>
+            <div class="rag-step"><div class="rag-num">2</div><div><strong>Retrieve</strong><p>Find top-k similar documents in vector DB</p></div></div>
+            <div class="rag-arrow" aria-hidden="true">→</div>
+            <div class="rag-step"><div class="rag-num">3</div><div><strong>Augment</strong><p>Inject retrieved docs into prompt context</p></div></div>
+            <div class="rag-arrow" aria-hidden="true">→</div>
+            <div class="rag-step"><div class="rag-num">4</div><div><strong>Generate</strong><p>LLM generates grounded, factual response</p></div></div>
+          </div>
+        </div>
+        <p style="color:var(--color-text-muted);font-size:.9rem;margin-top:1rem;">Popular vector databases: <strong>Pinecone, Chroma, Weaviate, Qdrant, pgvector</strong>. Common embedding models: OpenAI text-embedding-3-small, Cohere embed, HuggingFace sentence-transformers.</p>
+      </section>
+
+      <section id="function-calling" class="pe-section">
+        <div class="pe-section-header">
+          <h2>Function Calling / Tool Use</h2>
+          <span class="pe-badge advanced">Advanced</span>
+        </div>
+        <p>Modern LLMs can decide when to call external functions/tools and structure their outputs as JSON for those calls. This enables AI agents that interact with the real world.</p>
+
+        <div class="prompt-example">
+          <div class="prompt-label good">✅ OpenAI Function Calling Pattern</div>
+          <div class="prompt-box good-box" style="font-family:var(--font-mono);font-size:.8rem;">{
+  "model": "gpt-4o",
+  "messages": [{"role": "user", "content": "What's the weather in Mumbai?"}],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "description": "Get current weather for a city",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "city": {"type": "string"},
+            "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
+          },
+          "required": ["city"]
+        }
+      }
+    }
+  ]
+}</div>
+        </div>
+        <div class="prompt-tip">💡 <strong>The model doesn't actually call the function</strong> — it returns a JSON object with the function name and arguments. Your code then calls the real function and returns the result back to the model.</div>
+      </section>
+
+    </div><!-- end pe-sections -->
+
+    <!-- CTA -->
+    <div class="pe-cta">
+      <h2>Ready to Practice Prompt Engineering?</h2>
+      <p>Test your knowledge with our Prompt Engineering interview questions.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+        <a href="/pages/interview-questions.html?topic=prompt-engineering" class="btn btn-primary btn-lg">Practice PE Questions →</a>
+        <a href="/pages/mock-interview.html?topic=prompt-engineering" class="btn btn-secondary btn-lg">Mock Interview</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;margin-top:2rem;">
+      <p>© 2025 AI Prep Hub. <a href="/pages/privacy-policy.html">Privacy</a> · <a href="/pages/terms.html">Terms</a> · <a href="/">Home</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.breadcrumb-nav{background:var(--color-bg-secondary);border-bottom:1px solid var(--color-border);padding:.75rem 0}
+.breadcrumb{display:flex;align-items:center;gap:.5rem;max-width:var(--max-width);margin:0 auto;padding:0 1.5rem}
+.breadcrumb a{color:var(--color-text-muted);font-size:.85rem}
+.breadcrumb li:last-child{color:var(--color-text-subtle);font-size:.85rem}
+.page-header{background:var(--color-bg-secondary);padding:3rem 0 2rem;border-bottom:1px solid var(--color-border)}
+.page-title{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;margin-bottom:.75rem}
+.page-subtitle{color:var(--color-text-muted);max-width:680px;font-size:1rem;line-height:1.7}
+.pe-container{max-width:var(--max-width);margin:0 auto;padding:2.5rem 1.5rem}
+.pe-overview{margin-bottom:3rem}
+.pe-techniques-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+.pe-technique-card{background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.25rem;display:flex;flex-direction:column;gap:.5rem;text-decoration:none;transition:all .2s}
+.pe-technique-card:hover{border-color:var(--color-border-hover);transform:translateY(-2px)}
+.pe-technique-card h3{font-size:.95rem;font-weight:600;color:var(--color-text)}
+.pe-technique-card p{font-size:.8rem;color:var(--color-text-muted)}
+.pe-badge{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.2rem .6rem;border-radius:100px;align-self:flex-start}
+.pe-badge.beginner{background:rgba(16,185,129,.12);color:#10b981;border:1px solid rgba(16,185,129,.25)}
+.pe-badge.intermediate{background:rgba(245,158,11,.12);color:#f59e0b;border:1px solid rgba(245,158,11,.25)}
+.pe-badge.advanced{background:rgba(239,68,68,.12);color:#ef4444;border:1px solid rgba(239,68,68,.25)}
+.pe-sections{display:flex;flex-direction:column;gap:0}
+.pe-section{padding:2.5rem 0;border-top:1px solid var(--color-border)}
+.pe-section-header{display:flex;align-items:center;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.pe-section-header h2{font-size:1.4rem;font-weight:700}
+.pe-section>p{color:var(--color-text-muted);font-size:.95rem;line-height:1.7;margin-bottom:1.25rem}
+.prompt-example{margin-bottom:.75rem}
+.prompt-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem}
+.prompt-label.bad{color:var(--color-danger)}
+.prompt-label.good{color:var(--color-success)}
+.prompt-box{border-radius:var(--radius-md);padding:1rem 1.25rem;font-family:var(--font-mono);font-size:.82rem;line-height:1.7;white-space:pre-wrap}
+.bad-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2);color:var(--color-text-muted)}
+.good-box{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.2);color:var(--color-text)}
+.prompt-tip{background:rgba(59,130,246,.08);border-left:3px solid var(--color-primary);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.25rem;font-size:.875rem;color:var(--color-text-muted);line-height:1.6;margin-top:1rem}
+.rag-flow{background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.5rem;margin-top:1.25rem}
+.rag-flow h3{font-size:.9rem;font-weight:600;margin-bottom:1rem;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.05em}
+.rag-steps{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.rag-step{display:flex;gap:.75rem;align-items:flex-start;flex:1;min-width:140px}
+.rag-num{width:28px;height:28px;background:var(--color-primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;flex-shrink:0}
+.rag-step strong{display:block;font-size:.85rem;margin-bottom:.2rem}
+.rag-step p{color:var(--color-text-muted);font-size:.78rem;line-height:1.4;margin:0}
+.rag-arrow{color:var(--color-text-subtle);font-size:1.2rem;flex-shrink:0}
+.pe-cta{text-align:center;background:linear-gradient(135deg,rgba(59,130,246,.1),rgba(6,182,212,.05));border:1px solid rgba(59,130,246,.2);border-radius:var(--radius-xl);padding:3rem 2rem;margin-top:3rem}
+.pe-cta h2{font-size:1.5rem;font-weight:700;margin-bottom:.75rem}
+.pe-cta p{color:var(--color-text-muted)}
+@media(max-width:600px){.rag-steps{flex-direction:column}.rag-arrow{transform:rotate(90deg)}}
+</style>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

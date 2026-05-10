@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Practice AI and ML mock interviews with timed questions, scoring, and instant feedback. Simulate real interviews for Google, Amazon, Meta AI roles." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://aiprephub.com/pages/mock-interview.html" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <title>AI Mock Interview Practice — Timed & Scored | AI Prep Hub</title>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="navbar">
+  <nav class="nav-container">
+    <a href="/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
+      <li><a href="/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
+      <li><a href="/pages/mock-interview.html" class="nav-link nav-cta" aria-current="page">Mock Interview</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main-content">
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-hidden="true">›</li><li aria-current="page">Mock Interview</li></ol>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">AI Mock Interview</h1>
+      <p class="page-subtitle">Simulate a real AI engineering interview. Answer timed questions, get scored, and see model answers. Great for building confidence before the real thing.</p>
+    </div>
+  </section>
+
+  <div class="container mock-container">
+
+    <!-- SETUP PANEL -->
+    <div class="mock-panel" id="setupPanel">
+      <h2 class="mock-section-title">Configure Your Interview</h2>
+      <div class="setup-grid">
+
+        <div class="setup-field">
+          <label class="setup-label" for="topicSelect">Interview Topic</label>
+          <select id="topicSelect" class="setup-select" aria-label="Select interview topic">
+            <option value="python">Python</option>
+            <option value="machine-learning" selected>Machine Learning</option>
+            <option value="deep-learning">Deep Learning</option>
+            <option value="nlp">NLP</option>
+            <option value="fastapi">FastAPI</option>
+            <option value="data-science">Data Science</option>
+            <option value="mixed">Mixed (All Topics)</option>
+          </select>
+        </div>
+
+        <div class="setup-field">
+          <label class="setup-label" for="difficultySelect">Difficulty Level</label>
+          <select id="difficultySelect" class="setup-select" aria-label="Select difficulty">
+            <option value="beginner">🟢 Beginner</option>
+            <option value="intermediate" selected>🟡 Intermediate</option>
+            <option value="advanced">🔴 Advanced</option>
+          </select>
+        </div>
+
+        <div class="setup-field">
+          <label class="setup-label" for="questionCount">Number of Questions</label>
+          <select id="questionCount" class="setup-select" aria-label="Number of questions">
+            <option value="5">5 Questions (~10 min)</option>
+            <option value="10" selected>10 Questions (~20 min)</option>
+            <option value="15">15 Questions (~30 min)</option>
+            <option value="20">20 Questions (~40 min)</option>
+          </select>
+        </div>
+
+        <div class="setup-field">
+          <label class="setup-label" for="timePerQuestion">Time Per Question</label>
+          <select id="timePerQuestion" class="setup-select" aria-label="Time per question">
+            <option value="60">1 minute</option>
+            <option value="120" selected>2 minutes</option>
+            <option value="180">3 minutes</option>
+            <option value="300">5 minutes (open-ended)</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="setup-tips">
+        <h3>💡 Tips for Best Results</h3>
+        <ul>
+          <li>Find a quiet place and treat this as a real interview</li>
+          <li>Speak or write your answers — don't just read them in your head</li>
+          <li>Review model answers after each question</li>
+          <li>Repeat sessions until you can answer confidently</li>
+        </ul>
+      </div>
+
+      <button class="btn btn-primary btn-lg" id="startInterview" style="margin-top:1.5rem;">
+        🎤 Start Mock Interview
+      </button>
+    </div>
+
+    <!-- INTERVIEW PANEL -->
+    <div class="mock-panel" id="interviewPanel" hidden>
+
+      <!-- Progress & Timer Bar -->
+      <div class="interview-header">
+        <div class="interview-progress">
+          <span class="progress-text">Question <span id="currentQNum">1</span> of <span id="totalQNum">10</span></span>
+          <div class="progress-bar" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="10">
+            <div class="progress-fill" id="progressFill" style="width:10%"></div>
+          </div>
+        </div>
+        <div class="timer-box" aria-live="polite" aria-label="Time remaining">
+          <span class="timer-icon" aria-hidden="true">⏱</span>
+          <span id="timer" class="timer-display">02:00</span>
+        </div>
+      </div>
+
+      <!-- Difficulty Badge -->
+      <div class="question-meta">
+        <span class="difficulty-badge intermediate" id="qDifficulty">Intermediate</span>
+        <span class="question-topic" id="qTopic">Machine Learning</span>
+      </div>
+
+      <!-- Question -->
+      <div class="question-box" id="currentQuestion" aria-live="polite">
+        <h2 class="mock-question-text" id="questionText">Loading question...</h2>
+      </div>
+
+      <!-- Answer Area -->
+      <div class="answer-area">
+        <label for="userAnswer" class="answer-label">Your Answer <span style="color:var(--color-text-subtle);font-weight:400;font-size:0.85rem;">(optional — write key points)</span></label>
+        <textarea id="userAnswer" class="answer-textarea" placeholder="Write key points of your answer here. This helps you structure your thoughts and review later..." rows="6" aria-label="Write your answer"></textarea>
+      </div>
+
+      <!-- Actions -->
+      <div class="interview-actions">
+        <button class="btn btn-secondary" id="showHintBtn">💡 Show Hint</button>
+        <div style="display:flex;gap:0.75rem;">
+          <button class="btn btn-outline" id="showAnswerBtn">👁 See Model Answer</button>
+          <button class="btn btn-primary" id="nextQuestionBtn">Next Question →</button>
+        </div>
+      </div>
+
+      <!-- Hint (hidden) -->
+      <div class="hint-box" id="hintBox" hidden>
+        <p id="hintText">Think about the core concept and give a practical example...</p>
+      </div>
+
+      <!-- Model Answer (hidden) -->
+      <div class="model-answer-box" id="modelAnswerBox" hidden>
+        <h3>📚 Model Answer</h3>
+        <div id="modelAnswerText" class="model-answer-content"></div>
+        <div class="self-rate">
+          <p>How well did you answer?</p>
+          <div class="rate-buttons" role="group" aria-label="Rate your answer">
+            <button class="rate-btn rate-wrong" data-score="0">😕 Missed it</button>
+            <button class="rate-btn rate-partial" data-score="1">🤔 Partial</button>
+            <button class="rate-btn rate-good" data-score="2">✅ Got it!</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end interviewPanel -->
+
+    <!-- RESULTS PANEL -->
+    <div class="mock-panel" id="resultsPanel" hidden>
+      <div class="results-header">
+        <div class="results-emoji" id="resultsEmoji">🎯</div>
+        <h2 class="results-title">Interview Complete!</h2>
+        <p class="results-subtitle" id="resultsSubtitle">Here's how you did</p>
+      </div>
+
+      <div class="score-display">
+        <div class="score-circle" aria-label="Your score">
+          <span class="score-number" id="scoreNumber">0</span>
+          <span class="score-max" id="scoreMax">/20</span>
+        </div>
+        <div class="score-breakdown">
+          <div class="score-row"><span class="score-label">✅ Got it!</span><span class="score-val" id="scoreGood">0</span></div>
+          <div class="score-row"><span class="score-label">🤔 Partial</span><span class="score-val" id="scorePartial">0</span></div>
+          <div class="score-row"><span class="score-label">😕 Missed</span><span class="score-val" id="scoreMissed">0</span></div>
+        </div>
+      </div>
+
+      <div class="results-feedback" id="resultsFeedback">
+        <p>Great effort! Review the questions you missed and try again.</p>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn btn-primary btn-lg" id="retryBtn">🔄 Try Again</button>
+        <a href="/pages/interview-questions.html" class="btn btn-secondary btn-lg">📚 Study More Questions</a>
+      </div>
+
+      <div class="results-review" id="resultsReview">
+        <h3>Question Review</h3>
+        <div id="reviewList"></div>
+      </div>
+    </div>
+
+  </div><!-- end mock-container -->
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;margin-top:2rem;">
+      <p>© 2025 AI Prep Hub. <a href="/pages/privacy-policy.html">Privacy</a> · <a href="/pages/terms.html">Terms</a> · <a href="/">Home</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.page-header { background: var(--color-bg-secondary); padding: 3rem 0 2rem; border-bottom: 1px solid var(--color-border); }
+.page-title { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; margin-bottom: 0.75rem; }
+.page-subtitle { color: var(--color-text-muted); max-width: 680px; font-size: 1rem; line-height: 1.7; }
+.breadcrumb-nav { background: var(--color-bg-secondary); border-bottom: 1px solid var(--color-border); padding: 0.75rem 0; }
+.breadcrumb { display: flex; align-items: center; gap: 0.5rem; max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+.breadcrumb a { color: var(--color-text-muted); font-size: 0.85rem; }
+.breadcrumb li:last-child { color: var(--color-text-subtle); font-size: 0.85rem; }
+
+.mock-container { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+.mock-section-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; }
+.mock-panel { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 2rem; margin-bottom: 2rem; }
+
+/* Setup */
+.setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+.setup-field { display: flex; flex-direction: column; gap: 0.5rem; }
+.setup-label { font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted); }
+.setup-select { background: var(--color-bg-secondary); border: 1px solid var(--color-border); color: var(--color-text); padding: 0.6rem 0.875rem; border-radius: var(--radius-md); font-size: 0.9rem; font-family: var(--font-sans); cursor: pointer; }
+.setup-select:focus { outline: 2px solid var(--color-primary); }
+.setup-tips { background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.15); border-radius: var(--radius-md); padding: 1.25rem; }
+.setup-tips h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.75rem; }
+.setup-tips ul { color: var(--color-text-muted); font-size: 0.875rem; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; list-style: disc; }
+
+/* Interview */
+.interview-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; gap: 1rem; flex-wrap: wrap; }
+.interview-progress { flex: 1; }
+.progress-text { font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem; display: block; }
+.progress-bar { background: var(--color-bg-secondary); border-radius: 100px; height: 6px; overflow: hidden; }
+.progress-fill { background: var(--color-primary); height: 100%; border-radius: 100px; transition: width 0.5s ease; }
+.timer-box { display: flex; align-items: center; gap: 0.5rem; background: var(--color-bg-secondary); padding: 0.5rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); }
+.timer-display { font-family: var(--font-mono); font-size: 1.3rem; font-weight: 700; color: var(--color-text); min-width: 60px; }
+.timer-display.urgent { color: var(--color-danger); animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.6;} }
+.question-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+.question-topic { font-size: 0.8rem; color: var(--color-text-subtle); font-family: var(--font-mono); }
+.difficulty-badge { font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.7rem; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.05em; }
+.difficulty-badge.beginner { background:rgba(16,185,129,0.12);color:#10b981;border:1px solid rgba(16,185,129,.25); }
+.difficulty-badge.intermediate { background:rgba(245,158,11,0.12);color:#f59e0b;border:1px solid rgba(245,158,11,.25); }
+.difficulty-badge.advanced { background:rgba(239,68,68,0.12);color:#ef4444;border:1px solid rgba(239,68,68,.25); }
+.question-box { background: var(--color-bg-secondary); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.25rem; }
+.mock-question-text { font-size: 1.1rem; font-weight: 600; line-height: 1.5; }
+.answer-label { font-size: 0.875rem; font-weight: 600; color: var(--color-text-muted); margin-bottom: 0.5rem; display: block; }
+.answer-textarea { width: 100%; background: var(--color-bg-secondary); border: 1px solid var(--color-border); color: var(--color-text); padding: 0.875rem; border-radius: var(--radius-md); font-size: 0.9rem; font-family: var(--font-sans); resize: vertical; line-height: 1.6; }
+.answer-textarea:focus { outline: 2px solid var(--color-primary); }
+.interview-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem; flex-wrap: wrap; gap: 0.75rem; }
+.hint-box { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2); border-radius: var(--radius-md); padding: 1rem; margin-top: 1rem; font-size: 0.9rem; color: var(--color-text-muted); }
+.model-answer-box { background: rgba(16,185,129,0.06); border: 1px solid rgba(16,185,129,0.2); border-radius: var(--radius-lg); padding: 1.5rem; margin-top: 1rem; }
+.model-answer-box h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--color-success); }
+.model-answer-content { font-size: 0.9rem; color: var(--color-text-muted); line-height: 1.7; }
+.self-rate { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08); }
+.self-rate p { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.75rem; }
+.rate-buttons { display: flex; gap: 0.75rem; }
+.rate-btn { padding: 0.5rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-bg-card); font-size: 0.875rem; cursor: pointer; font-family: var(--font-sans); color: var(--color-text); transition: all 0.2s; }
+.rate-btn:hover, .rate-btn.selected { transform: scale(1.05); }
+.rate-btn.rate-wrong.selected { background: rgba(239,68,68,0.2); border-color: var(--color-danger); }
+.rate-btn.rate-partial.selected { background: rgba(245,158,11,0.2); border-color: var(--color-warning); }
+.rate-btn.rate-good.selected { background: rgba(16,185,129,0.2); border-color: var(--color-success); }
+
+/* Results */
+.results-header { text-align: center; margin-bottom: 2rem; }
+.results-emoji { font-size: 3rem; margin-bottom: 0.5rem; }
+.results-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; }
+.results-subtitle { color: var(--color-text-muted); }
+.score-display { display: flex; align-items: center; justify-content: center; gap: 3rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.score-circle { width: 120px; height: 120px; border-radius: 50%; border: 4px solid var(--color-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.score-number { font-size: 2.2rem; font-weight: 700; color: var(--color-primary); font-family: var(--font-mono); line-height: 1; }
+.score-max { font-size: 0.85rem; color: var(--color-text-muted); }
+.score-breakdown { display: flex; flex-direction: column; gap: 0.5rem; }
+.score-row { display: flex; gap: 1rem; justify-content: space-between; align-items: center; }
+.score-label { font-size: 0.9rem; color: var(--color-text-muted); }
+.score-val { font-size: 1.1rem; font-weight: 700; font-family: var(--font-mono); color: var(--color-text); }
+.results-feedback { background: var(--color-bg-secondary); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--color-text-muted); }
+.results-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+.results-review h3 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+.review-item { background: var(--color-bg-secondary); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 0.5rem; display: flex; gap: 0.75rem; align-items: flex-start; }
+.review-score { font-size: 1.1rem; flex-shrink: 0; }
+.review-q { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.5; }
+
+@media (max-width: 600px) {
+  .setup-grid { grid-template-columns: 1fr; }
+  .interview-actions { flex-direction: column; align-items: stretch; }
+  .rate-buttons { flex-direction: column; }
+  .results-actions { flex-direction: column; align-items: center; }
+}
+</style>
+
+<script>
+// === MOCK INTERVIEW ENGINE ===
+
+const QUESTIONS = {
+  python: [
+    { q: "What is the difference between a list and a tuple in Python?", hint: "Think about mutability.", answer: "Lists are mutable (modifiable) and use [], while tuples are immutable (cannot be changed) and use (). Tuples are faster, hashable (usable as dict keys), and used for fixed data. Lists are for collections that need modification.", level: "beginner" },
+    { q: "Explain Python's GIL (Global Interpreter Lock).", hint: "Think about threading vs multiprocessing.", answer: "The GIL is a mutex in CPython that allows only one thread to execute Python bytecode at a time. This prevents race conditions but limits CPU-bound multi-threading. I/O-bound threads still benefit. Solutions: multiprocessing module, async/await, or alternative interpreters (PyPy).", level: "intermediate" },
+    { q: "What are Python decorators? Give a practical example.", hint: "Think about functions that wrap other functions.", answer: "Decorators are functions that modify other functions without changing their source code. Common use: @property, @staticmethod, @classmethod, @functools.lru_cache for memoization, @app.route in Flask/FastAPI. They implement the decorator design pattern.", level: "intermediate" },
+    { q: "How does Python's memory management work?", hint: "Think about reference counting and garbage collection.", answer: "Python uses reference counting (each object tracks references; freed when count=0) plus a cyclic garbage collector for circular references. CPython uses private heap space and pymalloc for small objects. Integers -5 to 256 and short strings are interned.", level: "advanced" },
+    { q: "Explain the difference between @staticmethod and @classmethod.", hint: "What does each receive as first argument?", answer: "@staticmethod has no implicit first argument — it's just a function inside a class. @classmethod receives cls (the class itself) as first argument, allowing access to class-level data and enabling factory methods. Both don't require an instance.", level: "intermediate" },
+  ],
+  'machine-learning': [
+    { q: "What is the bias-variance tradeoff?", hint: "Think about underfitting vs overfitting.", answer: "Bias is error from wrong assumptions (underfitting — model too simple). Variance is error from sensitivity to training data (overfitting — model too complex). Total error = Bias² + Variance + Irreducible Error. Goal: minimize both using regularization, cross-validation, ensemble methods.", level: "intermediate" },
+    { q: "Explain the difference between L1 and L2 regularization.", hint: "Think about the shape of the penalty term.", answer: "L1 (Lasso) adds the sum of absolute weights as penalty — produces sparse models (some weights = 0), good for feature selection. L2 (Ridge) adds sum of squared weights — shrinks all weights but rarely to zero. ElasticNet combines both. L1 gives interpretable models; L2 handles correlated features better.", level: "intermediate" },
+    { q: "What is gradient boosting and how does it work?", hint: "Think about sequential weak learners.", answer: "Gradient boosting builds an ensemble of weak learners (usually decision trees) sequentially, where each tree fits the residual errors of the previous ensemble. It minimizes a loss function using gradient descent in function space. XGBoost adds regularization and uses level-wise growth; LightGBM uses leaf-wise growth for speed.", level: "advanced" },
+    { q: "How do you handle class imbalance in ML?", hint: "Think about data-level and algorithm-level approaches.", answer: "Data-level: oversampling (SMOTE), undersampling, class weights. Algorithm-level: use class_weight='balanced' in sklearn, adjust decision threshold, use AUC-ROC/F1 instead of accuracy. For extreme imbalance: anomaly detection approach. Always use stratified splits.", level: "intermediate" },
+    { q: "What is cross-validation and why is it important?", hint: "Think about how we reliably estimate model performance.", answer: "Cross-validation (k-fold) splits data into k subsets, trains on k-1 folds, validates on 1, repeats k times and averages results. It gives a more reliable performance estimate than a single train/test split, reduces overfitting to one particular split, and efficiently uses all data.", level: "beginner" },
+  ],
+  'deep-learning': [
+    { q: "What is backpropagation and how does it work?", hint: "Think about the chain rule of calculus.", answer: "Backpropagation computes gradients of the loss function with respect to each weight using the chain rule. Steps: (1) forward pass to compute loss, (2) backward pass to compute gradients layer by layer, (3) weight update via gradient descent. It enables efficient training of deep networks.", level: "beginner" },
+    { q: "Explain the vanishing gradient problem and solutions.", hint: "Think about what happens to gradients in deep networks.", answer: "Gradients become exponentially small as they propagate back through many layers, causing early layers to learn very slowly. Solutions: ReLU activation (no saturation for positive values), batch normalization, residual connections (ResNets), LSTMs for RNNs, proper weight initialization (Xavier/He), gradient clipping.", level: "intermediate" },
+    { q: "What is the difference between CNN and RNN architectures?", hint: "Think about what type of data each is designed for.", answer: "CNNs (Convolutional Neural Networks) use spatial parameter sharing via filters, ideal for grid-like data (images, 1D signals). They capture local patterns. RNNs (Recurrent Neural Networks) have loops for sequential data (text, time series), maintaining hidden state. CNNs: translation invariant; RNNs: temporal/sequential patterns.", level: "intermediate" },
+  ],
+  nlp: [
+    { q: "What is the Transformer architecture and why was it revolutionary?", hint: "Think about the attention mechanism.", answer: "Transformers use self-attention to process entire sequences in parallel (unlike sequential RNNs). Key components: multi-head attention, positional encoding, feed-forward layers, encoder-decoder structure. Revolutionary because: no recurrence (faster training), captures long-range dependencies, scales to huge datasets. Foundation of BERT, GPT, T5.", level: "intermediate" },
+    { q: "Explain the difference between BERT and GPT.", hint: "Think about bidirectional vs unidirectional.", answer: "BERT is bidirectional (sees left and right context) — trained with masked language modeling and next sentence prediction. Best for understanding tasks (classification, NER, QA). GPT is unidirectional/causal (only left context) — trained with next token prediction. Best for generation. BERT: encoder-only; GPT: decoder-only.", level: "intermediate" },
+    { q: "What is tokenization in NLP?", hint: "Think about how text is converted to numbers.", answer: "Tokenization splits text into tokens (units) for model processing. Types: word-level (simple, large vocab), character-level (no OOV, long sequences), subword (BPE, WordPiece, SentencePiece — balance between word/char). Modern LLMs use subword tokenization. Token IDs are then converted to embeddings.", level: "beginner" },
+  ],
+  fastapi: [
+    { q: "What is FastAPI and what makes it different from Flask?", hint: "Think about async, types, and performance.", answer: "FastAPI is a modern Python web framework built on Starlette and Pydantic. Key differences vs Flask: native async/await support, automatic data validation via type hints, automatic OpenAPI/Swagger docs, up to 3x faster (comparable to Node.js/Go), built-in dependency injection. Flask is synchronous by default; FastAPI is async-first.", level: "beginner" },
+    { q: "Explain dependency injection in FastAPI.", hint: "Think about the Depends() function.", answer: "FastAPI's dependency injection uses Depends() to declare dependencies that are automatically resolved and injected. Common uses: database sessions (get_db), authentication (get_current_user), shared configurations. Supports sub-dependencies, yield for cleanup (finally blocks), and caching within a request.", level: "intermediate" },
+    { q: "How do you handle authentication in FastAPI?", hint: "Think about OAuth2, JWT tokens.", answer: "Common pattern: OAuth2PasswordBearer for token extraction, JWT (python-jose) for token creation/validation, bcrypt (passlib) for password hashing. Flow: (1) user logs in with credentials, (2) server returns JWT, (3) client sends JWT in Authorization header, (4) server validates JWT on protected routes via Depends().", level: "intermediate" },
+  ],
+  mixed: [],  // will be filled dynamically
+};
+
+// Merge all for mixed
+QUESTIONS.mixed = Object.values(QUESTIONS).flat();
+
+let sessionQuestions = [];
+let currentIndex = 0;
+let scores = [];
+let timerInterval = null;
+let timeLeft = 120;
+
+const setupPanel = document.getElementById('setupPanel');
+const interviewPanel = document.getElementById('interviewPanel');
+const resultsPanel = document.getElementById('resultsPanel');
+
+document.getElementById('startInterview').addEventListener('click', startInterview);
+document.getElementById('showHintBtn').addEventListener('click', showHint);
+document.getElementById('showAnswerBtn').addEventListener('click', showAnswer);
+document.getElementById('nextQuestionBtn').addEventListener('click', nextQuestion);
+document.getElementById('retryBtn').addEventListener('click', retryInterview);
+
+document.querySelectorAll('.rate-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.rate-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    scores[currentIndex - 1] = parseInt(btn.dataset.score);
+  });
+});
+
+function startInterview() {
+  const topic = document.getElementById('topicSelect').value;
+  const difficulty = document.getElementById('difficultySelect').value;
+  const count = parseInt(document.getElementById('questionCount').value);
+  timeLeft = parseInt(document.getElementById('timePerQuestion').value);
+
+  let pool = (QUESTIONS[topic] || QUESTIONS['machine-learning']).filter(q =>
+    difficulty === 'mixed' || q.level === difficulty
+  );
+  if (pool.length === 0) pool = QUESTIONS[topic] || QUESTIONS['machine-learning'];
+
+  // Shuffle and take count
+  sessionQuestions = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(count, pool.length));
+  scores = new Array(sessionQuestions.length).fill(null);
+  currentIndex = 0;
+
+  setupPanel.hidden = true;
+  interviewPanel.hidden = false;
+  document.getElementById('totalQNum').textContent = sessionQuestions.length;
+  document.getElementById('scoreMax').textContent = '/' + (sessionQuestions.length * 2);
+
+  loadQuestion();
+}
+
+function loadQuestion() {
+  if (currentIndex >= sessionQuestions.length) { showResults(); return; }
+
+  const q = sessionQuestions[currentIndex];
+  clearInterval(timerInterval);
+  resetQuestionUI();
+
+  document.getElementById('currentQNum').textContent = currentIndex + 1;
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('qDifficulty').textContent = q.level.charAt(0).toUpperCase() + q.level.slice(1);
+  document.getElementById('qDifficulty').className = 'difficulty-badge ' + q.level;
+  document.getElementById('userAnswer').value = '';
+
+  const pct = Math.round(((currentIndex + 1) / sessionQuestions.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  startTimer();
+}
+
+function resetQuestionUI() {
+  document.getElementById('hintBox').hidden = true;
+  document.getElementById('modelAnswerBox').hidden = true;
+  document.querySelectorAll('.rate-btn').forEach(b => b.classList.remove('selected'));
+  const timerDisplay = document.getElementById('timer');
+  timerDisplay.classList.remove('urgent');
+}
+
+function startTimer() {
+  timeLeft = parseInt(document.getElementById('timePerQuestion').value);
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 10) document.getElementById('timer').classList.add('urgent');
+    if (timeLeft <= 0) { clearInterval(timerInterval); showAnswer(); }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+  const s = (timeLeft % 60).toString().padStart(2, '0');
+  document.getElementById('timer').textContent = m + ':' + s;
+}
+
+function showHint() {
+  const hintBox = document.getElementById('hintBox');
+  document.getElementById('hintText').textContent = sessionQuestions[currentIndex].hint;
+  hintBox.hidden = !hintBox.hidden;
+}
+
+function showAnswer() {
+  clearInterval(timerInterval);
+  const box = document.getElementById('modelAnswerBox');
+  document.getElementById('modelAnswerText').textContent = sessionQuestions[currentIndex].answer;
+  box.hidden = false;
+}
+
+function nextQuestion() {
+  if (scores[currentIndex] === null) scores[currentIndex] = 0; // default no rating
+  currentIndex++;
+  if (currentIndex >= sessionQuestions.length) { showResults(); return; }
+  loadQuestion();
+}
+
+function showResults() {
+  clearInterval(timerInterval);
+  interviewPanel.hidden = true;
+  resultsPanel.hidden = false;
+
+  const good = scores.filter(s => s === 2).length;
+  const partial = scores.filter(s => s === 1).length;
+  const missed = scores.filter(s => s === 0 || s === null).length;
+  const total = good * 2 + partial * 1;
+  const maxScore = sessionQuestions.length * 2;
+  const pct = Math.round((total / maxScore) * 100);
+
+  document.getElementById('scoreNumber').textContent = total;
+  document.getElementById('scoreMax').textContent = '/' + maxScore;
+  document.getElementById('scoreGood').textContent = good;
+  document.getElementById('scorePartial').textContent = partial;
+  document.getElementById('scoreMissed').textContent = missed;
+
+  let emoji = '😕', msg = 'Keep studying! Review the questions you missed and try again.';
+  if (pct >= 80) { emoji = '🏆'; msg = 'Excellent! You\'re well-prepared. Keep practicing to maintain this level.'; }
+  else if (pct >= 60) { emoji = '🎯'; msg = 'Good job! Focus on the questions you missed for improvement.'; }
+  else if (pct >= 40) { emoji = '📚'; msg = 'Good effort! Study the model answers carefully and retry.'; }
+  document.getElementById('resultsEmoji').textContent = emoji;
+  document.getElementById('resultsFeedback').innerHTML = `<p>${msg} Score: ${pct}%</p>`;
+
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = sessionQuestions.map((q, i) => {
+    const s = scores[i];
+    const icon = s === 2 ? '✅' : s === 1 ? '🤔' : '😕';
+    return `<div class="review-item"><span class="review-score">${icon}</span><div class="review-q">${q.q}</div></div>`;
+  }).join('');
+}
+
+function retryInterview() {
+  resultsPanel.hidden = true;
+  setupPanel.hidden = false;
+}
+</script>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

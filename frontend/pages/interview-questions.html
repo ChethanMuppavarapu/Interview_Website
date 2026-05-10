@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="500+ AI and Machine Learning interview questions with detailed answers. Covers Python, ML, Deep Learning, NLP, FastAPI. Filter by beginner, intermediate, advanced." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://aiprephub.com/pages/interview-questions.html" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/interview.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <title>AI & ML Interview Questions (500+ Q&A) | AI Prep Hub</title>
+
+  <!-- Breadcrumb Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://aiprephub.com"},
+      {"@type":"ListItem","position":2,"name":"Interview Questions","item":"https://aiprephub.com/pages/interview-questions.html"}
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- NAVBAR (same as index) -->
+<header class="navbar">
+  <nav class="nav-container" aria-label="Main navigation">
+    <a href="/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="/pages/interview-questions.html" class="nav-link" aria-current="page">Interview Prep</a></li>
+      <li><a href="/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
+      <li><a href="/pages/coding-practice.html" class="nav-link">Coding</a></li>
+      <li><a href="/pages/blog.html" class="nav-link">Blog</a></li>
+      <li><a href="/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main-content">
+  <!-- BREADCRUMB -->
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <ol class="breadcrumb" role="list">
+      <li><a href="/">Home</a></li>
+      <li aria-hidden="true">›</li>
+      <li aria-current="page">Interview Questions</li>
+    </ol>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">AI & ML Interview Questions</h1>
+      <p class="page-subtitle">500+ curated questions with detailed answers, organized by topic and difficulty level. Covers Python, Machine Learning, Deep Learning, NLP, FastAPI, and more.</p>
+    </div>
+  </section>
+
+  <div class="container interview-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="interview-sidebar" aria-label="Filter and navigation">
+      <div class="sidebar-section">
+        <h2 class="sidebar-heading">Topics</h2>
+        <nav aria-label="Interview topics">
+          <ul class="topic-list">
+            <li><a href="?topic=all" class="topic-link active" data-topic="all">All Topics <span class="count">500+</span></a></li>
+            <li><a href="?topic=python" class="topic-link" data-topic="python">Python <span class="count">85</span></a></li>
+            <li><a href="?topic=machine-learning" class="topic-link" data-topic="machine-learning">Machine Learning <span class="count">120</span></a></li>
+            <li><a href="?topic=deep-learning" class="topic-link" data-topic="deep-learning">Deep Learning <span class="count">80</span></a></li>
+            <li><a href="?topic=nlp" class="topic-link" data-topic="nlp">NLP <span class="count">65</span></a></li>
+            <li><a href="?topic=fastapi" class="topic-link" data-topic="fastapi">FastAPI <span class="count">40</span></a></li>
+            <li><a href="?topic=data-science" class="topic-link" data-topic="data-science">Data Science <span class="count">70</span></a></li>
+            <li><a href="?topic=llm" class="topic-link" data-topic="llm">LLMs <span class="count">40</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- MAIN QUESTIONS AREA -->
+    <div class="questions-main">
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar" role="group" aria-label="Filter by difficulty">
+        <div class="filter-controls">
+          <button class="filter-btn active" data-level="all" aria-pressed="true">All Levels</button>
+          <button class="filter-btn" data-level="beginner" aria-pressed="false">🟢 Beginner</button>
+          <button class="filter-btn" data-level="intermediate" aria-pressed="false">🟡 Intermediate</button>
+          <button class="filter-btn" data-level="advanced" aria-pressed="false">🔴 Advanced</button>
+        </div>
+        <div role="search">
+          <label for="questionSearch" class="sr-only">Search questions</label>
+          <input type="search" id="questionSearch" placeholder="Search questions..." class="question-search-input" aria-label="Search questions" />
+        </div>
+      </div>
+
+      <p class="result-count" aria-live="polite"><span id="resultCount">Showing top questions</span></p>
+
+      <!-- QUESTION CARDS -->
+      <div class="questions-list" role="list" aria-label="Interview questions">
+
+        <!-- Python Questions -->
+        <div class="topic-group">
+          <h2 class="topic-group-title">🐍 Python Questions</h2>
+
+          <article class="question-card" data-level="beginner" role="listitem">
+            <div class="question-header">
+              <span class="difficulty-badge beginner">Beginner</span>
+              <span class="question-number">Q1</span>
+            </div>
+            <h3 class="qa-question-text" id="q-title-1">What is the difference between a list and a tuple in Python?</h3>
+            <button class="qa-question" aria-expanded="false" aria-controls="q-answer-1">
+              Show Answer <span class="toggle-icon" aria-hidden="true">▾</span>
+            </button>
+            <div class="qa-answer" id="q-answer-1" hidden>
+              <p><strong>Lists</strong> are mutable (can be changed after creation) and use square brackets <code>[]</code>. <strong>Tuples</strong> are immutable (cannot be changed) and use parentheses <code>()</code>.</p>
+              <div class="code-block" aria-label="Python code example">
+                <pre><code># List — mutable
+my_list = [1, 2, 3]
+my_list[0] = 10  # Works fine
+
+# Tuple — immutable
+my_tuple = (1, 2, 3)
+# my_tuple[0] = 10  # Raises TypeError</code></pre>
+              </div>
+              <p><strong>When to use:</strong> Use tuples for data that should not change (like coordinates, RGB values). Use lists when you need to add, remove, or modify items.</p>
+            </div>
+          </article>
+
+          <article class="question-card" data-level="intermediate" role="listitem">
+            <div class="question-header">
+              <span class="difficulty-badge intermediate">Intermediate</span>
+              <span class="question-number">Q2</span>
+            </div>
+            <h3 class="qa-question-text" id="q-title-2">Explain Python's GIL (Global Interpreter Lock).</h3>
+            <button class="qa-question" aria-expanded="false" aria-controls="q-answer-2">
+              Show Answer <span class="toggle-icon" aria-hidden="true">▾</span>
+            </button>
+            <div class="qa-answer" id="q-answer-2" hidden>
+              <p>The <strong>Global Interpreter Lock (GIL)</strong> is a mutex that protects access to Python objects, preventing multiple native threads from executing Python bytecodes simultaneously.</p>
+              <p><strong>Implications:</strong></p>
+              <ul class="answer-list">
+                <li>CPU-bound tasks don't benefit from multi-threading in CPython</li>
+                <li>I/O-bound tasks still benefit (GIL is released during I/O)</li>
+                <li>Use <code>multiprocessing</code> for CPU-bound parallel tasks</li>
+                <li>GIL does not exist in PyPy, Jython, or IronPython</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="question-card" data-level="advanced" role="listitem">
+            <div class="question-header">
+              <span class="difficulty-badge advanced">Advanced</span>
+              <span class="question-number">Q3</span>
+            </div>
+            <h3 class="qa-question-text" id="q-title-3">How does Python's memory management work?</h3>
+            <button class="qa-question" aria-expanded="false" aria-controls="q-answer-3">
+              Show Answer <span class="toggle-icon" aria-hidden="true">▾</span>
+            </button>
+            <div class="qa-answer" id="q-answer-3" hidden>
+              <p>Python uses a combination of <strong>reference counting</strong> and a <strong>cyclic garbage collector</strong>:</p>
+              <ul class="answer-list">
+                <li><strong>Reference Counting:</strong> Each object tracks how many references point to it. When count hits 0, memory is freed.</li>
+                <li><strong>Cyclic GC:</strong> Handles circular references that reference counting can't catch.</li>
+                <li><strong>Memory Pools:</strong> CPython uses private heap space; small objects use memory pools (pymalloc).</li>
+                <li><strong>Object Interning:</strong> Small integers (-5 to 256) and short strings are cached.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Machine Learning Questions -->
+        <div class="topic-group">
+          <h2 class="topic-group-title">🤖 Machine Learning Questions</h2>
+
+          <article class="question-card" data-level="beginner" role="listitem">
+            <div class="question-header">
+              <span class="difficulty-badge beginner">Beginner</span>
+              <span class="question-number">Q4</span>
+            </div>
+            <h3 class="qa-question-text" id="q-title-4">What is the difference between supervised and unsupervised learning?</h3>
+            <button class="qa-question" aria-expanded="false" aria-controls="q-answer-4">
+              Show Answer <span class="toggle-icon" aria-hidden="true">▾</span>
+            </button>
+            <div class="qa-answer" id="q-answer-4" hidden>
+              <p><strong>Supervised Learning:</strong> The model is trained on labeled data (input-output pairs). The algorithm learns the mapping from inputs to outputs.</p>
+              <p><em>Examples: Linear Regression, Classification, Random Forest</em></p>
+              <p><strong>Unsupervised Learning:</strong> The model is trained on unlabeled data. It discovers hidden patterns or structure in the data without explicit guidance.</p>
+              <p><em>Examples: K-Means Clustering, PCA, Autoencoders</em></p>
+            </div>
+          </article>
+
+          <article class="question-card" data-level="intermediate" role="listitem">
+            <div class="question-header">
+              <span class="difficulty-badge intermediate">Intermediate</span>
+              <span class="question-number">Q5</span>
+            </div>
+            <h3 class="qa-question-text" id="q-title-5">Explain bias-variance tradeoff.</h3>
+            <button class="qa-question" aria-expanded="false" aria-controls="q-answer-5">
+              Show Answer <span class="toggle-icon" aria-hidden="true">▾</span>
+            </button>
+            <div class="qa-answer" id="q-answer-5" hidden>
+              <p>The bias-variance tradeoff is a fundamental ML concept about model complexity:</p>
+              <ul class="answer-list">
+                <li><strong>Bias:</strong> Error from wrong assumptions. High bias = underfitting (model too simple)</li>
+                <li><strong>Variance:</strong> Error from sensitivity to training data fluctuations. High variance = overfitting (model too complex)</li>
+                <li><strong>Goal:</strong> Find the sweet spot with low bias AND low variance</li>
+              </ul>
+              <p><strong>Total Error = Bias² + Variance + Irreducible Error</strong></p>
+              <p>Techniques to manage: Regularization (L1/L2), cross-validation, ensemble methods, more training data.</p>
+            </div>
+          </article>
+
+          <article class="question-card" data-level="advanced" role="listitem">
+            <div class="question-header">
+              <span class="difficulty-badge advanced">Advanced</span>
+              <span class="question-number">Q6</span>
+            </div>
+            <h3 class="qa-question-text" id="q-title-6">How does gradient boosting work? Explain XGBoost vs LightGBM.</h3>
+            <button class="qa-question" aria-expanded="false" aria-controls="q-answer-6">
+              Show Answer <span class="toggle-icon" aria-hidden="true">▾</span>
+            </button>
+            <div class="qa-answer" id="q-answer-6" hidden>
+              <p><strong>Gradient Boosting</strong> builds an ensemble of weak learners (typically decision trees) sequentially. Each new tree fits the residual errors of the previous ensemble.</p>
+              <p><strong>XGBoost vs LightGBM:</strong></p>
+              <ul class="answer-list">
+                <li><strong>XGBoost:</strong> Level-wise tree growth; better for smaller datasets; more regularization options</li>
+                <li><strong>LightGBM:</strong> Leaf-wise tree growth; much faster on large datasets; lower memory usage; supports categorical features natively</li>
+              </ul>
+              <p>In practice: LightGBM is preferred for large datasets; XGBoost for smaller datasets where accuracy is critical.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Deep Learning Questions -->
+        <div class="topic-group">
+          <h2 class="topic-group-title">🧠 Deep Learning Questions</h2>
+
+          <article class="question-card" data-level="beginner" role="listitem">
+            <div class="question-header">
+              <span class="difficulty-badge beginner">Beginner</span>
+              <span class="question-number">Q7</span>
+            </div>
+            <h3 class="qa-question-text" id="q-title-7">What is backpropagation?</h3>
+            <button class="qa-question" aria-expanded="false" aria-controls="q-answer-7">
+              Show Answer <span class="toggle-icon" aria-hidden="true">▾</span>
+            </button>
+            <div class="qa-answer" id="q-answer-7" hidden>
+              <p><strong>Backpropagation</strong> (backward propagation of errors) is the algorithm used to train neural networks by computing the gradient of the loss function with respect to each weight.</p>
+              <p><strong>Steps:</strong></p>
+              <ol class="answer-list">
+                <li>Forward pass: compute predictions</li>
+                <li>Calculate loss (error)</li>
+                <li>Backward pass: compute gradients using chain rule</li>
+                <li>Update weights using gradient descent</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="question-card" data-level="intermediate" role="listitem">
+            <div class="question-header">
+              <span class="difficulty-badge intermediate">Intermediate</span>
+              <span class="question-number">Q8</span>
+            </div>
+            <h3 class="qa-question-text" id="q-title-8">Explain the vanishing gradient problem and how to solve it.</h3>
+            <button class="qa-question" aria-expanded="false" aria-controls="q-answer-8">
+              Show Answer <span class="toggle-icon" aria-hidden="true">▾</span>
+            </button>
+            <div class="qa-answer" id="q-answer-8" hidden>
+              <p>The <strong>vanishing gradient problem</strong> occurs when gradients become extremely small as they're backpropagated through many layers, causing early layers to learn very slowly or not at all.</p>
+              <p><strong>Solutions:</strong></p>
+              <ul class="answer-list">
+                <li>Use ReLU activation instead of sigmoid/tanh</li>
+                <li>Batch Normalization</li>
+                <li>Residual connections (ResNet)</li>
+                <li>LSTM/GRU for recurrent networks</li>
+                <li>Gradient clipping</li>
+                <li>Careful weight initialization (Xavier, He)</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+      </div><!-- end questions-list -->
+
+      <div class="load-more-section">
+        <p class="load-more-note">Showing sample questions. Sign up to access all 500+ questions.</p>
+        <a href="/pages/register.html" class="btn btn-primary">Access All Questions Free →</a>
+      </div>
+    </div><!-- end questions-main -->
+  </div><!-- end interview-layout -->
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+      <p>© 2025 AI Prep Hub. <a href="/pages/privacy-policy.html">Privacy Policy</a> · <a href="/pages/terms.html">Terms</a> · <a href="/pages/disclaimer.html">Disclaimer</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

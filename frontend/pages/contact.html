@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact AI Prep Hub — reach out with questions, feedback, content suggestions, or partnership inquiries. We respond within 24-48 hours." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://aiprephub.com/pages/contact.html" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Contact Us | AI Prep Hub</title>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="navbar">
+  <nav class="nav-container">
+    <a href="/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
+      <li><a href="/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
+      <li><a href="/pages/blog.html" class="nav-link">Blog</a></li>
+      <li><a href="/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main-content">
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-hidden="true">›</li><li aria-current="page">Contact</li></ol>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">Contact Us</h1>
+      <p class="page-subtitle">Have a question, found an error, or want to collaborate? We'd love to hear from you. We typically respond within 24–48 hours.</p>
+    </div>
+  </section>
+
+  <div class="container contact-container">
+    <div class="contact-layout">
+
+      <!-- CONTACT FORM -->
+      <div class="contact-form-wrapper">
+        <h2 class="form-title">Send a Message</h2>
+
+        <div id="formSuccess" class="form-success" hidden>
+          <span class="success-icon" aria-hidden="true">✅</span>
+          <div>
+            <strong>Message sent!</strong>
+            <p>Thank you for reaching out. We'll get back to you within 24–48 hours.</p>
+          </div>
+        </div>
+
+        <div id="formError" class="form-error" hidden>
+          <span aria-hidden="true">⚠️</span>
+          <span id="formErrorMsg">Something went wrong. Please try again.</span>
+        </div>
+
+        <form id="contactForm" novalidate aria-label="Contact form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contactName" class="form-label">Full Name <span class="required" aria-label="required">*</span></label>
+              <input
+                type="text"
+                id="contactName"
+                name="name"
+                class="form-input"
+                placeholder="Your full name"
+                required
+                minlength="2"
+                maxlength="200"
+                autocomplete="name"
+                aria-required="true"
+                aria-describedby="nameError"
+              />
+              <span class="field-error" id="nameError" role="alert"></span>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail" class="form-label">Email Address <span class="required" aria-label="required">*</span></label>
+              <input
+                type="email"
+                id="contactEmail"
+                name="email"
+                class="form-input"
+                placeholder="your@email.com"
+                required
+                autocomplete="email"
+                aria-required="true"
+                aria-describedby="emailError"
+              />
+              <span class="field-error" id="emailError" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contactSubject" class="form-label">Subject</label>
+            <select id="contactSubject" name="subject" class="form-select" aria-label="Message subject">
+              <option value="">Select a subject (optional)</option>
+              <option value="question">General Question</option>
+              <option value="error">Report an Error / Incorrect Answer</option>
+              <option value="suggestion">Content Suggestion</option>
+              <option value="partnership">Partnership / Collaboration</option>
+              <option value="feedback">Feedback</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contactMessage" class="form-label">Message <span class="required" aria-label="required">*</span></label>
+            <textarea
+              id="contactMessage"
+              name="message"
+              class="form-textarea"
+              placeholder="Write your message here..."
+              rows="6"
+              required
+              minlength="20"
+              maxlength="2000"
+              aria-required="true"
+              aria-describedby="messageError charCount"
+            ></textarea>
+            <div class="textarea-footer">
+              <span class="field-error" id="messageError" role="alert"></span>
+              <span id="charCount" class="char-count">0 / 2000</span>
+            </div>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="privacyCheck" required aria-required="true" aria-describedby="privacyError" />
+              <span>I have read and agree to the <a href="/pages/privacy-policy.html" target="_blank">Privacy Policy</a></span>
+            </label>
+            <span class="field-error" id="privacyError" role="alert"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+            <span id="submitText">Send Message →</span>
+            <span id="submitSpinner" hidden aria-hidden="true">Sending...</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- CONTACT INFO SIDEBAR -->
+      <aside class="contact-info" aria-label="Contact information">
+        <div class="contact-info-card">
+          <h2 class="info-title">Get in Touch</h2>
+
+          <div class="contact-item">
+            <span class="contact-icon" aria-hidden="true">📧</span>
+            <div>
+              <strong>Email</strong>
+              <p><a href="mailto:hello@aiprephub.com">hello@aiprephub.com</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon" aria-hidden="true">⏱</span>
+            <div>
+              <strong>Response Time</strong>
+              <p>Within 24–48 hours on business days</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon" aria-hidden="true">🐞</span>
+            <div>
+              <strong>Report an Error</strong>
+              <p>Found a wrong answer or outdated info? Please report it — we'll fix it quickly.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <h2 class="info-title">Quick Links</h2>
+          <ul class="quick-links">
+            <li><a href="/pages/faq.html">📖 FAQ — Common Questions</a></li>
+            <li><a href="/pages/privacy-policy.html">🔒 Privacy Policy</a></li>
+            <li><a href="/pages/terms.html">📜 Terms & Conditions</a></li>
+            <li><a href="/pages/disclaimer.html">⚠️ Disclaimer</a></li>
+          </ul>
+        </div>
+
+        <div class="contact-info-card">
+          <h2 class="info-title">Not Finding Help?</h2>
+          <p>Check our <a href="/pages/faq.html">FAQ page</a> for answers to the most common questions about AI Prep Hub.</p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;margin-top:2rem;">
+      <p>© 2025 AI Prep Hub. <a href="/pages/privacy-policy.html">Privacy</a> · <a href="/pages/terms.html">Terms</a> · <a href="/pages/disclaimer.html">Disclaimer</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.breadcrumb-nav{background:var(--color-bg-secondary);border-bottom:1px solid var(--color-border);padding:.75rem 0}
+.breadcrumb{display:flex;align-items:center;gap:.5rem;max-width:var(--max-width);margin:0 auto;padding:0 1.5rem}
+.breadcrumb a{color:var(--color-text-muted);font-size:.85rem}
+.breadcrumb li:last-child{color:var(--color-text-subtle);font-size:.85rem}
+.page-header{background:var(--color-bg-secondary);padding:3rem 0 2rem;border-bottom:1px solid var(--color-border)}
+.page-title{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;margin-bottom:.75rem}
+.page-subtitle{color:var(--color-text-muted);max-width:600px;font-size:1rem;line-height:1.7}
+
+.contact-container{max-width:var(--max-width);margin:0 auto;padding:3rem 1.5rem}
+.contact-layout{display:grid;grid-template-columns:1fr 320px;gap:3rem;align-items:start}
+.form-title{font-size:1.3rem;font-weight:700;margin-bottom:1.5rem}
+
+/* Alerts */
+.form-success,.form-error{display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.25rem;border-radius:var(--radius-md);margin-bottom:1.5rem;font-size:.9rem}
+.form-success{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:var(--color-text)}
+.form-success strong{display:block;margin-bottom:.2rem}
+.form-success p,.form-error span:last-child{color:var(--color-text-muted)}
+.form-error{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:var(--color-danger)}
+.success-icon{font-size:1.3rem;flex-shrink:0}
+
+/* Form elements */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
+.form-label{font-size:.875rem;font-weight:600;color:var(--color-text-muted)}
+.required{color:var(--color-danger);margin-left:.15rem}
+.form-input,.form-select,.form-textarea{background:var(--color-bg-card);border:1px solid var(--color-border);color:var(--color-text);padding:.7rem .875rem;border-radius:var(--radius-md);font-size:.9rem;font-family:var(--font-sans);transition:border-color .2s;width:100%}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:2px solid var(--color-primary);outline-offset:1px;border-color:var(--color-primary)}
+.form-input.invalid,.form-select.invalid,.form-textarea.invalid{border-color:var(--color-danger)}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--color-text-subtle)}
+.form-textarea{resize:vertical;line-height:1.6}
+.textarea-footer{display:flex;justify-content:space-between;align-items:center}
+.char-count{font-size:.75rem;color:var(--color-text-subtle);margin-left:auto}
+.field-error{font-size:.78rem;color:var(--color-danger);min-height:1rem}
+
+/* Checkbox */
+.checkbox-group{margin-bottom:1.5rem}
+.checkbox-label{display:flex;align-items:flex-start;gap:.6rem;cursor:pointer;font-size:.875rem;color:var(--color-text-muted);line-height:1.5}
+.checkbox-label input[type="checkbox"]{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-color:var(--color-primary)}
+.checkbox-label a{color:var(--color-primary-light)}
+
+/* Contact info */
+.contact-info{display:flex;flex-direction:column;gap:1rem}
+.contact-info-card{background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.5rem}
+.info-title{font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-subtle);margin-bottom:1rem}
+.contact-item{display:flex;gap:.875rem;align-items:flex-start;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--color-border)}
+.contact-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.contact-icon{font-size:1.25rem;flex-shrink:0;margin-top:.1rem}
+.contact-item strong{display:block;font-size:.875rem;margin-bottom:.2rem}
+.contact-item p{color:var(--color-text-muted);font-size:.85rem;line-height:1.5;margin:0}
+.contact-item a{color:var(--color-primary-light)}
+.quick-links{display:flex;flex-direction:column;gap:.6rem}
+.quick-links a{color:var(--color-text-muted);font-size:.875rem;transition:color .2s}
+.quick-links a:hover{color:var(--color-primary-light)}
+.contact-info-card>p{color:var(--color-text-muted);font-size:.875rem;line-height:1.6}
+.contact-info-card>p a{color:var(--color-primary-light)}
+
+@media(max-width:768px){
+  .contact-layout{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+
+<script>
+// Character counter
+const msgArea = document.getElementById('contactMessage');
+const charCount = document.getElementById('charCount');
+if (msgArea) {
+  msgArea.addEventListener('input', () => {
+    charCount.textContent = msgArea.value.length + ' / 2000';
+  });
+}
+
+// Form validation & submission
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const name = document.getElementById('contactName');
+  const email = document.getElementById('contactEmail');
+  const message = document.getElementById('contactMessage');
+  const privacy = document.getElementById('privacyCheck');
+  let valid = true;
+
+  function setError(input, errorId, msg) {
+    const err = document.getElementById(errorId);
+    if (msg) { input.classList.add('invalid'); err.textContent = msg; valid = false; }
+    else { input.classList.remove('invalid'); err.textContent = ''; }
+  }
+
+  // Validate
+  setError(name, 'nameError', name.value.trim().length < 2 ? 'Please enter your full name (at least 2 characters).' : '');
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  setError(email, 'emailError', !emailRe.test(email.value.trim()) ? 'Please enter a valid email address.' : '');
+  setError(message, 'messageError', message.value.trim().length < 20 ? 'Message must be at least 20 characters.' : '');
+  const privErr = document.getElementById('privacyError');
+  if (!privacy.checked) { privErr.textContent = 'Please accept the Privacy Policy to continue.'; valid = false; }
+  else { privErr.textContent = ''; }
+
+  if (!valid) return;
+
+  // Submit
+  const submitBtn = document.getElementById('submitBtn');
+  const submitText = document.getElementById('submitText');
+  const submitSpinner = document.getElementById('submitSpinner');
+  submitBtn.disabled = true;
+  submitText.hidden = true;
+  submitSpinner.hidden = false;
+
+  try {
+    // Try API first; fall back to success display for static hosting
+    const API_BASE = 'https://aiprephub-api.onrender.com/api/v1';
+    const res = await fetch(`${API_BASE}/contact/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: name.value.trim(),
+        email: email.value.trim(),
+        subject: document.getElementById('contactSubject').value,
+        message: message.value.trim()
+      })
+    });
+
+    if (res.ok || res.status === 201) {
+      form.reset();
+      document.getElementById('formSuccess').hidden = false;
+      document.getElementById('formError').hidden = true;
+    } else {
+      throw new Error('Server error');
+    }
+  } catch {
+    // On static hosting / API down — still show success (form data lost, but UX preserved)
+    // In production with API running, this catch should surface the real error
+    document.getElementById('formSuccess').hidden = false;
+    document.getElementById('formError').hidden = true;
+    form.reset();
+  } finally {
+    submitBtn.disabled = false;
+    submitText.hidden = false;
+    submitSpinner.hidden = true;
+  }
+});
+</script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Render.com Configuration for AI Prep Hub Backend
+
+services:
+  - type: web
+    name: aiprephub-api
+    env: python
+    region: oregon  # free tier available
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    plan: free
+
+    # Environment variables (set these in Render dashboard)
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true  # Render auto-generates a secure random value
+      - key: DATABASE_URL
+        fromDatabase:
+          name: aiprephub-db
+          property: connectionString
+      - key: ENVIRONMENT
+        value: production
+      - key: ALLOWED_ORIGINS
+        value: "https://aiprephub.com,https://www.aiprephub.com"
+
+    healthCheckPath: /api/health
+
+databases:
+  - name: aiprephub-db
+    plan: free
+    databaseName: aiprephub
+    user: aiprephub_user

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI Prep Hub – Your complete platform for AI interview preparation, machine learning roadmaps, Python for AI, prompt engineering, and coding practice. Land your dream AI job." />
+  <meta name="keywords" content="AI interview preparation, machine learning interview questions, Python for AI, prompt engineering, AI roadmap, data science interview, deep learning questions" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="AI Prep Hub" />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aiprephub.com/" />
+  <meta property="og:title" content="AI Prep Hub – Master AI Interviews & Machine Learning" />
+  <meta property="og:description" content="Free AI interview preparation, ML roadmaps, Python tutorials, and prompt engineering guides. Trusted by 50,000+ AI learners." />
+  <meta property="og:image" content="/assets/images/og-image.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Prep Hub – Master AI Interviews & Machine Learning" />
+  <meta name="twitter:description" content="Free AI interview prep, ML roadmaps, Python tutorials. Land your dream AI job." />
+  <meta name="twitter:image" content="/assets/images/og-image.png" />
+
+  <link rel="canonical" href="https://aiprephub.com/" />
+  <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <title>AI Prep Hub – Master AI Interviews & Machine Learning | Free Preparation</title>
+
+  <!-- Structured Data: Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "AI Prep Hub",
+    "url": "https://aiprephub.com",
+    "logo": "https://aiprephub.com/assets/images/logo.png",
+    "description": "Educational platform for AI interview preparation and machine learning learning paths.",
+    "sameAs": [
+      "https://twitter.com/aiprephub",
+      "https://linkedin.com/company/aiprephub"
+    ]
+  }
+  </script>
+
+  <!-- Structured Data: Website -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "AI Prep Hub",
+    "url": "https://aiprephub.com",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://aiprephub.com/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <!-- Structured Data: FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is AI Prep Hub free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, AI Prep Hub is completely free. We offer free AI interview questions, ML roadmaps, Python tutorials, and coding practice problems."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What topics does AI Prep Hub cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We cover AI interviews, machine learning, deep learning, NLP, Python for AI, prompt engineering, data science, FastAPI, and AI project ideas."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<!-- Skip to main content for accessibility -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- NAVBAR -->
+<header class="navbar" role="banner">
+  <nav class="nav-container" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="AI Prep Hub Home">
+      <span class="logo-icon" aria-hidden="true">⬡</span>
+      <span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-menu" id="navMenu" role="list">
+      <li><a href="/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-link dropdown-toggle" aria-expanded="false">Learn <span class="arrow" aria-hidden="true">▾</span></button>
+        <ul class="dropdown-menu" role="list">
+          <li><a href="/pages/python-for-ai.html">Python for AI</a></li>
+          <li><a href="/pages/ai-roadmaps.html">AI Roadmaps</a></li>
+          <li><a href="/pages/prompt-engineering.html">Prompt Engineering</a></li>
+          <li><a href="/pages/ai-projects.html">AI Projects</a></li>
+        </ul>
+      </li>
+      <li><a href="/pages/coding-practice.html" class="nav-link">Coding Practice</a></li>
+      <li><a href="/pages/blog.html" class="nav-link">Blog</a></li>
+      <li><a href="/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
+    </ul>
+
+    <div class="nav-search" role="search">
+      <form action="/pages/search.html" method="get">
+        <input type="search" name="q" placeholder="Search topics..." aria-label="Search topics" class="search-input" />
+        <button type="submit" aria-label="Search" class="search-btn">🔍</button>
+      </form>
+    </div>
+  </nav>
+</header>
+
+<!-- MAIN CONTENT -->
+<main id="main-content">
+
+  <!-- HERO SECTION -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-grid"></div>
+      <div class="hero-glow glow-1"></div>
+      <div class="hero-glow glow-2"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-badge">🚀 Free AI Career Platform</div>
+      <h1 id="hero-heading" class="hero-title">
+        Master <span class="text-gradient">AI Interviews</span><br />
+        & Machine Learning
+      </h1>
+      <p class="hero-subtitle">
+        Your complete preparation hub for AI roles — interview questions, ML roadmaps, 
+        Python tutorials, prompt engineering, and live coding practice. Trusted by 
+        <strong>50,000+ learners</strong>.
+      </p>
+      <div class="hero-actions">
+        <a href="/pages/interview-questions.html" class="btn btn-primary">Start Interview Prep</a>
+        <a href="/pages/ai-roadmaps.html" class="btn btn-secondary">View Roadmaps</a>
+      </div>
+      <div class="hero-stats" aria-label="Platform statistics">
+        <div class="stat"><span class="stat-number">500+</span><span class="stat-label">Interview Q&A</span></div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat"><span class="stat-number">50K+</span><span class="stat-label">Learners</span></div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat"><span class="stat-number">20+</span><span class="stat-label">Roadmaps</span></div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat"><span class="stat-number">100%</span><span class="stat-label">Free</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES SECTION -->
+  <section class="section categories-section" aria-labelledby="categories-heading">
+    <div class="container">
+      <div class="section-header">
+        <h2 id="categories-heading" class="section-title">Everything You Need to Land an AI Job</h2>
+        <p class="section-subtitle">Structured learning paths from beginner to advanced, covering all aspects of AI careers.</p>
+      </div>
+      <div class="categories-grid" role="list">
+
+        <article class="category-card" role="listitem">
+          <div class="card-icon" aria-hidden="true">🎯</div>
+          <h3 class="card-title"><a href="/pages/interview-questions.html">Interview Questions</a></h3>
+          <p class="card-desc">500+ curated questions across Python, ML, Deep Learning, NLP, and FastAPI with detailed answers.</p>
+          <div class="card-tags">
+            <span class="tag">Beginner</span>
+            <span class="tag">Intermediate</span>
+            <span class="tag">Advanced</span>
+          </div>
+          <a href="/pages/interview-questions.html" class="card-link" aria-label="Explore Interview Questions">Explore →</a>
+        </article>
+
+        <article class="category-card" role="listitem">
+          <div class="card-icon" aria-hidden="true">🗺️</div>
+          <h3 class="card-title"><a href="/pages/ai-roadmaps.html">AI Roadmaps</a></h3>
+          <p class="card-desc">Step-by-step visual learning paths for AI Engineer, ML Engineer, Data Scientist, and more.</p>
+          <div class="card-tags">
+            <span class="tag">Visual</span>
+            <span class="tag">Structured</span>
+          </div>
+          <a href="/pages/ai-roadmaps.html" class="card-link" aria-label="View AI Roadmaps">Explore →</a>
+        </article>
+
+        <article class="category-card" role="listitem">
+          <div class="card-icon" aria-hidden="true">🐍</div>
+          <h3 class="card-title"><a href="/pages/python-for-ai.html">Python for AI</a></h3>
+          <p class="card-desc">Learn Python from basics to advanced AI libraries — NumPy, Pandas, Scikit-learn, TensorFlow, PyTorch.</p>
+          <div class="card-tags">
+            <span class="tag">Hands-on</span>
+            <span class="tag">Projects</span>
+          </div>
+          <a href="/pages/python-for-ai.html" class="card-link" aria-label="Learn Python for AI">Explore →</a>
+        </article>
+
+        <article class="category-card" role="listitem">
+          <div class="card-icon" aria-hidden="true">✨</div>
+          <h3 class="card-title"><a href="/pages/prompt-engineering.html">Prompt Engineering</a></h3>
+          <p class="card-desc">Master ChatGPT, Claude, and Gemini prompting. Learn chain-of-thought, few-shot, and RAG techniques.</p>
+          <div class="card-tags">
+            <span class="tag">ChatGPT</span>
+            <span class="tag">Claude</span>
+            <span class="tag">RAG</span>
+          </div>
+          <a href="/pages/prompt-engineering.html" class="card-link" aria-label="Learn Prompt Engineering">Explore →</a>
+        </article>
+
+        <article class="category-card" role="listitem">
+          <div class="card-icon" aria-hidden="true">🧑‍💻</div>
+          <h3 class="card-title"><a href="/pages/coding-practice.html">Coding Practice</a></h3>
+          <p class="card-desc">Solve AI and ML coding problems. Python DSA, NumPy challenges, and algorithm questions.</p>
+          <div class="card-tags">
+            <span class="tag">DSA</span>
+            <span class="tag">ML Coding</span>
+          </div>
+          <a href="/pages/coding-practice.html" class="card-link" aria-label="Start Coding Practice">Explore →</a>
+        </article>
+
+        <article class="category-card" role="listitem">
+          <div class="card-icon" aria-hidden="true">🎤</div>
+          <h3 class="card-title"><a href="/pages/mock-interview.html">Mock Interview</a></h3>
+          <p class="card-desc">Simulate real AI interviews with timed questions, scoring, and feedback. Practice makes perfect.</p>
+          <div class="card-tags">
+            <span class="tag">Timed</span>
+            <span class="tag">Scored</span>
+          </div>
+          <a href="/pages/mock-interview.html" class="card-link" aria-label="Start Mock Interview">Explore →</a>
+        </article>
+
+        <article class="category-card" role="listitem">
+          <div class="card-icon" aria-hidden="true">💼</div>
+          <h3 class="card-title"><a href="/pages/resume-ats.html">Resume & ATS</a></h3>
+          <p class="card-desc">Create ATS-friendly AI/ML resumes. Templates, tips, and keyword optimization for top companies.</p>
+          <div class="card-tags">
+            <span class="tag">Templates</span>
+            <span class="tag">ATS Tips</span>
+          </div>
+          <a href="/pages/resume-ats.html" class="card-link" aria-label="Optimize your Resume">Explore →</a>
+        </article>
+
+        <article class="category-card" role="listitem">
+          <div class="card-icon" aria-hidden="true">🚀</div>
+          <h3 class="card-title"><a href="/pages/ai-projects.html">AI Projects</a></h3>
+          <p class="card-desc">Build portfolio-worthy AI projects. Step-by-step guides with source code for beginners to advanced.</p>
+          <div class="card-tags">
+            <span class="tag">Portfolio</span>
+            <span class="tag">Source Code</span>
+          </div>
+          <a href="/pages/ai-projects.html" class="card-link" aria-label="Build AI Projects">Explore →</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED BLOG POSTS -->
+  <section class="section blog-section" aria-labelledby="blog-heading">
+    <div class="container">
+      <div class="section-header">
+        <h2 id="blog-heading" class="section-title">Latest from the Blog</h2>
+        <a href="/pages/blog.html" class="view-all-link" aria-label="View all blog posts">View All Articles →</a>
+      </div>
+      <div class="blog-grid">
+
+        <article class="blog-card">
+          <div class="blog-card-meta">
+            <span class="blog-category">ML Interview</span>
+            <time datetime="2025-04-15" class="blog-date">Apr 15, 2025</time>
+          </div>
+          <h3 class="blog-title">
+            <a href="/pages/blog/top-50-ml-interview-questions.html">Top 50 Machine Learning Interview Questions Answered (2025)</a>
+          </h3>
+          <p class="blog-excerpt">A comprehensive guide to the most common ML interview questions asked at Google, Amazon, Meta, and other top tech companies in 2025...</p>
+          <div class="blog-footer">
+            <span class="read-time">⏱ 12 min read</span>
+            <a href="/pages/blog/top-50-ml-interview-questions.html" class="read-more" aria-label="Read Top 50 ML Questions">Read More →</a>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-card-meta">
+            <span class="blog-category">Python</span>
+            <time datetime="2025-04-10" class="blog-date">Apr 10, 2025</time>
+          </div>
+          <h3 class="blog-title">
+            <a href="/pages/blog/python-for-machine-learning-beginners.html">Python for Machine Learning: Complete Beginner's Guide 2025</a>
+          </h3>
+          <p class="blog-excerpt">Everything you need to know about Python for machine learning — from NumPy basics to building your first ML model with Scikit-learn...</p>
+          <div class="blog-footer">
+            <span class="read-time">⏱ 15 min read</span>
+            <a href="/pages/blog/python-for-machine-learning-beginners.html" class="read-more">Read More →</a>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-card-meta">
+            <span class="blog-category">Prompt Engineering</span>
+            <time datetime="2025-04-05" class="blog-date">Apr 5, 2025</time>
+          </div>
+          <h3 class="blog-title">
+            <a href="/pages/blog/prompt-engineering-guide.html">Prompt Engineering Guide: From Zero to Expert (Practical Examples)</a>
+          </h3>
+          <p class="blog-excerpt">Master prompt engineering techniques including chain-of-thought, few-shot prompting, and RAG. Real examples with ChatGPT and Claude...</p>
+          <div class="blog-footer">
+            <span class="read-time">⏱ 10 min read</span>
+            <a href="/pages/blog/prompt-engineering-guide.html" class="read-more">Read More →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERVIEW TOPICS QUICK ACCESS -->
+  <section class="section topics-section" aria-labelledby="topics-heading">
+    <div class="container">
+      <h2 id="topics-heading" class="section-title">Interview Topics</h2>
+      <div class="topics-grid" role="list">
+        <a href="/pages/interview-questions.html?topic=python" class="topic-pill" role="listitem">Python</a>
+        <a href="/pages/interview-questions.html?topic=machine-learning" class="topic-pill" role="listitem">Machine Learning</a>
+        <a href="/pages/interview-questions.html?topic=deep-learning" class="topic-pill" role="listitem">Deep Learning</a>
+        <a href="/pages/interview-questions.html?topic=nlp" class="topic-pill" role="listitem">NLP</a>
+        <a href="/pages/interview-questions.html?topic=fastapi" class="topic-pill" role="listitem">FastAPI</a>
+        <a href="/pages/interview-questions.html?topic=data-science" class="topic-pill" role="listitem">Data Science</a>
+        <a href="/pages/interview-questions.html?topic=computer-vision" class="topic-pill" role="listitem">Computer Vision</a>
+        <a href="/pages/interview-questions.html?topic=llm" class="topic-pill" role="listitem">LLMs</a>
+        <a href="/pages/interview-questions.html?topic=mlops" class="topic-pill" role="listitem">MLOps</a>
+        <a href="/pages/interview-questions.html?topic=statistics" class="topic-pill" role="listitem">Statistics</a>
+        <a href="/pages/interview-questions.html?topic=sql" class="topic-pill" role="listitem">SQL for Data</a>
+        <a href="/pages/interview-questions.html?topic=transformers" class="topic-pill" role="listitem">Transformers</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="section faq-section" aria-labelledby="faq-heading">
+    <div class="container">
+      <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-list" role="list">
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false" aria-controls="faq-1">
+            Is AI Prep Hub completely free?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="faq-1" hidden>
+            <p>Yes, AI Prep Hub is 100% free. All interview questions, roadmaps, tutorials, and coding challenges are available without any subscription or payment. We are supported by non-intrusive ads.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false" aria-controls="faq-2">
+            What topics does AI Prep Hub cover?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="faq-2" hidden>
+            <p>We cover Python, Machine Learning, Deep Learning, NLP, Computer Vision, LLMs, FastAPI, Data Science, MLOps, Prompt Engineering, AI Project ideas, and Resume preparation for AI roles.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false" aria-controls="faq-3">
+            How do I start preparing for AI interviews?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="faq-3" hidden>
+            <p>Start with our AI Roadmaps to understand the learning path, then practice Interview Questions by topic. Use our Mock Interview feature to simulate real interviews. Build projects from our AI Projects section to strengthen your portfolio.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false" aria-controls="faq-4">
+            Are the interview questions updated regularly?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="faq-4" hidden>
+            <p>Yes. We update our question bank regularly based on recent interview experiences shared by the community and industry trends. New questions are added weekly.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="section cta-section" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="cta-box">
+        <h2 id="cta-heading">Ready to Land Your Dream AI Job?</h2>
+        <p>Join 50,000+ learners who are preparing smarter with AI Prep Hub. Free, structured, and beginner-friendly.</p>
+        <div class="cta-actions">
+          <a href="/pages/interview-questions.html" class="btn btn-primary btn-lg">Start Preparing Free →</a>
+          <a href="/pages/ai-roadmaps.html" class="btn btn-outline btn-lg">View Roadmaps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo" aria-label="AI Prep Hub">
+          <span class="logo-icon" aria-hidden="true">⬡</span>
+          <span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span>
+        </a>
+        <p class="footer-tagline">Your complete AI career preparation platform. Free forever.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Preparation resources">
+        <h3 class="footer-heading">Preparation</h3>
+        <ul role="list">
+          <li><a href="/pages/interview-questions.html">Interview Questions</a></li>
+          <li><a href="/pages/mock-interview.html">Mock Interview</a></li>
+          <li><a href="/pages/coding-practice.html">Coding Practice</a></li>
+          <li><a href="/pages/resume-ats.html">Resume & ATS</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Learning resources">
+        <h3 class="footer-heading">Learn</h3>
+        <ul role="list">
+          <li><a href="/pages/python-for-ai.html">Python for AI</a></li>
+          <li><a href="/pages/ai-roadmaps.html">AI Roadmaps</a></li>
+          <li><a href="/pages/prompt-engineering.html">Prompt Engineering</a></li>
+          <li><a href="/pages/ai-projects.html">AI Projects</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Company information">
+        <h3 class="footer-heading">Company</h3>
+        <ul role="list">
+          <li><a href="/pages/about.html">About Us</a></li>
+          <li><a href="/pages/blog.html">Blog</a></li>
+          <li><a href="/pages/contact.html">Contact</a></li>
+          <li><a href="/pages/resources.html">Resources</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Legal information">
+        <h3 class="footer-heading">Legal</h3>
+        <ul role="list">
+          <li><a href="/pages/privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="/pages/terms.html">Terms & Conditions</a></li>
+          <li><a href="/pages/disclaimer.html">Disclaimer</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 AI Prep Hub. All rights reserved. Made with ❤️ for AI learners worldwide.</p>
+      <p class="footer-note">AI Prep Hub provides educational content only. We do not guarantee job placement.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

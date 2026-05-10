@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+
+# Block admin and API paths
+Disallow: /api/
+Disallow: /api/v1/admin/
+Disallow: /pages/admin/
+Disallow: /pages/register.html
+Disallow: /pages/login.html
+Disallow: /*.json$
+
+# Allow important JS and CSS
+Allow: /assets/css/
+Allow: /assets/js/
+
+Sitemap: https://aiprephub.com/sitemap.xml
+
+# Crawl delay (optional, be courteous)
+Crawl-delay: 1
