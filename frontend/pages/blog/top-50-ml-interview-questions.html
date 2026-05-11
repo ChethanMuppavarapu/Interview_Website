@@ -6,7 +6,7 @@
   <meta name="description" content="Top 50 Machine Learning Interview Questions with detailed answers for 2025. Covers supervised learning, neural networks, gradient boosting, NLP, and more. Curated for Google, Amazon, Meta interviews." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://aiprephub.com/pages/blog/top-50-ml-interview-questions.html" />
-  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <title>Top 50 Machine Learning Interview Questions (2025) | AI Prep Hub</title>
 
@@ -51,20 +51,28 @@
 
 <header class="navbar">
   <nav class="nav-container">
-    <a href="/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
+    <a href="/frontend/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
     <ul class="nav-menu" id="navMenu">
-      <li><a href="/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
-      <li><a href="/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
-      <li><a href="/pages/blog.html" class="nav-link">Blog</a></li>
-      <li><a href="/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
+      <li><a href="/frontend/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
+      <li><a href="/frontend/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
+      <li><a href="/frontend/pages/blog.html" class="nav-link">Blog</a></li>
+      <li><a href="/frontend/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
     </ul>
+    <div style="margin-left: auto; display: flex; gap: 0.5rem;">
+      <a href="/frontend/pages/login.html" id="signInBtn" class="btn btn-secondary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign In</a>
+      <a href="/frontend/pages/register.html" id="signUpBtn" class="btn btn-primary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign Up</a>
+      <div id="userMenuBtn" style="display: none; align-items: center; gap: 1rem; padding: 0 1rem;">
+        <span id="userNameDisplay" style="color: var(--text); font-size: .9rem;"></span>
+        <button id="logoutBtn" style="background: transparent; color: var(--text-muted); cursor: pointer; font-size: .85rem; padding: .5rem 0.75rem; border-radius: 4px; transition: all .2s;" onmouseover="this.style.background='rgba(255,255,255,.07)'" onmouseout="this.style.background='transparent'">Logout</button>
+      </div>
+    </div>
   </nav>
 </header>
 
 <main id="main-content">
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-    <ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-hidden="true">›</li><li><a href="/pages/blog.html">Blog</a></li><li aria-hidden="true">›</li><li aria-current="page">Top 50 ML Questions</li></ol>
+    <ol class="breadcrumb"><li><a href="/frontend/">Home</a></li><li aria-hidden="true">›</li><li><a href="/frontend/pages/blog.html">Blog</a></li><li aria-hidden="true">›</li><li aria-current="page">Top 50 ML Questions</li></ol>
   </nav>
 
   <div class="article-layout container">
@@ -83,9 +91,9 @@
         <p class="article-intro" itemprop="description">Whether you're interviewing at Google, Amazon, Meta, or a fast-growing AI startup, these are the machine learning questions you need to know cold. We've compiled and answered the 50 most frequently asked ML interview questions — from fundamental concepts to advanced topics — based on hundreds of real interview reports from 2024 and 2025.</p>
 
         <div class="article-tags" aria-label="Article tags">
-          <a href="/pages/interview-questions.html?topic=machine-learning" class="tag">Machine Learning</a>
-          <a href="/pages/interview-questions.html?topic=deep-learning" class="tag">Deep Learning</a>
-          <a href="/pages/interview-questions.html?topic=data-science" class="tag">Data Science</a>
+          <a href="/frontend/pages/interview-questions.html?topic=machine-learning" class="tag">Machine Learning</a>
+          <a href="/frontend/pages/interview-questions.html?topic=deep-learning" class="tag">Deep Learning</a>
+          <a href="/frontend/pages/interview-questions.html?topic=data-science" class="tag">Data Science</a>
         </div>
       </header>
 
@@ -108,7 +116,7 @@
         <p>This guide covers those concepts thoroughly. For each question, we provide a clear, concise answer that you can actually use in an interview — not just a textbook definition. We also highlight key points to emphasize and common mistakes to avoid.</p>
 
         <div class="article-callout tip">
-          <strong>💡 How to use this guide:</strong> Don't just read the answers — practice saying them out loud. ML interviews often involve explaining concepts clearly under pressure. Use our <a href="/pages/mock-interview.html">Mock Interview tool</a> to simulate the experience.
+          <strong>💡 How to use this guide:</strong> Don't just read the answers — practice saying them out loud. ML interviews often involve explaining concepts clearly under pressure. Use our <a href="/frontend/pages/mock-interview.html">Mock Interview tool</a> to simulate the experience.
         </div>
 
         <!-- SECTION 1 -->
@@ -163,7 +171,7 @@
         </ul>
 
         <div class="article-callout info">
-          <strong>📚 Practice these concepts:</strong> Try answering the full set of ML interview questions in our <a href="/pages/interview-questions.html?topic=machine-learning">ML Interview Questions section</a> and test yourself with our <a href="/pages/mock-interview.html">Mock Interview tool</a>.
+          <strong>📚 Practice these concepts:</strong> Try answering the full set of ML interview questions in our <a href="/frontend/pages/interview-questions.html?topic=machine-learning">ML Interview Questions section</a> and test yourself with our <a href="/frontend/pages/mock-interview.html">Mock Interview tool</a>.
         </div>
 
         <!-- SECTION 2 -->
@@ -199,11 +207,11 @@
         <!-- Sections 3 and 4 abbreviated for space -->
         <h2 id="deep-learning">Deep Learning (Q31–Q40)</h2>
         <p>Questions 31–40 cover deep learning fundamentals, including backpropagation, CNNs, RNNs, attention mechanisms, Transformers, and regularization techniques like dropout and batch normalization.</p>
-        <p><strong>→ <a href="/pages/interview-questions.html?topic=deep-learning">Continue with Deep Learning Questions</a></strong></p>
+        <p><strong>→ <a href="/frontend/pages/interview-questions.html?topic=deep-learning">Continue with Deep Learning Questions</a></strong></p>
 
         <h2 id="practical">Practical ML & MLOps (Q41–Q50)</h2>
         <p>Questions 41–50 cover the practical side of ML engineering: model deployment, monitoring, A/B testing, feature stores, and common MLOps tools like MLflow and DVC.</p>
-        <p><strong>→ <a href="/pages/interview-questions.html?topic=mlops">Continue with MLOps Questions</a></strong></p>
+        <p><strong>→ <a href="/frontend/pages/interview-questions.html?topic=mlops">Continue with MLOps Questions</a></strong></p>
 
       </div><!-- end article-body -->
 
@@ -211,9 +219,9 @@
       <section class="related-posts" aria-labelledby="related-heading">
         <h2 id="related-heading">Related Articles</h2>
         <div class="related-grid">
-          <article class="related-card"><h3><a href="/pages/blog/python-for-machine-learning-beginners.html">Python for Machine Learning: Complete Beginner's Guide</a></h3><span class="read-time">⏱ 15 min read</span></article>
-          <article class="related-card"><h3><a href="/pages/blog/deep-learning-interview-questions.html">30 Deep Learning Interview Questions (With Answers)</a></h3><span class="read-time">⏱ 11 min read</span></article>
-          <article class="related-card"><h3><a href="/pages/blog/prompt-engineering-guide.html">Prompt Engineering Guide: From Zero to Expert</a></h3><span class="read-time">⏱ 10 min read</span></article>
+          <article class="related-card"><h3><a href="/frontend/pages/blog/python-for-machine-learning-beginners.html">Python for Machine Learning: Complete Beginner's Guide</a></h3><span class="read-time">⏱ 15 min read</span></article>
+          <article class="related-card"><h3><a href="/frontend/pages/blog/deep-learning-interview-questions.html">30 Deep Learning Interview Questions (With Answers)</a></h3><span class="read-time">⏱ 11 min read</span></article>
+          <article class="related-card"><h3><a href="/frontend/pages/blog/prompt-engineering-guide.html">Prompt Engineering Guide: From Zero to Expert</a></h3><span class="read-time">⏱ 10 min read</span></article>
         </div>
       </section>
 
@@ -233,8 +241,8 @@
       <div class="sidebar-widget" style="margin-top:1rem;">
         <h2 class="sidebar-widget-title">Practice Now</h2>
         <p style="font-size:0.85rem;color:var(--color-text-muted);margin-bottom:1rem;">Test your knowledge with timed ML questions.</p>
-        <a href="/pages/mock-interview.html?topic=machine-learning" class="btn btn-primary" style="width:100%;text-align:center;">🎤 Start Mock Interview</a>
-        <a href="/pages/interview-questions.html?topic=machine-learning" class="btn btn-secondary" style="width:100%;text-align:center;margin-top:0.5rem;">📚 All ML Questions</a>
+        <a href="/frontend/pages/mock-interview.html?topic=machine-learning" class="btn btn-primary" style="width:100%;text-align:center;">🎤 Start Mock Interview</a>
+        <a href="/frontend/pages/interview-questions.html?topic=machine-learning" class="btn btn-secondary" style="width:100%;text-align:center;margin-top:0.5rem;">📚 All ML Questions</a>
       </div>
     </aside>
 
@@ -244,7 +252,7 @@
 <footer class="footer">
   <div class="container">
     <div class="footer-bottom" style="border-top:none;padding-top:0;margin-top:2rem;">
-      <p>© 2025 AI Prep Hub. <a href="/pages/privacy-policy.html">Privacy</a> · <a href="/pages/terms.html">Terms</a> · <a href="/">Home</a></p>
+      <p>© 2025 AI Prep Hub. <a href="/frontend/pages/privacy-policy.html">Privacy</a> · <a href="/frontend/pages/terms.html">Terms</a> · <a href="/frontend/">Home</a></p>
     </div>
   </div>
 </footer>
@@ -306,6 +314,35 @@
 @media (max-width: 900px) { .article-layout { grid-template-columns: 1fr; } .article-sidebar { position: static; order: -1; } }
 </style>
 
-<script src="/assets/js/main.js" defer></script>
+<script src="/frontend/assets/js/main.js" defer></script>
+<script>
+  function updateAuthUI() {
+    const currentUser = JSON.parse(localStorage.getItem('aiprephub_currentUser'));
+    const signInBtn = document.getElementById('signInBtn');
+    const signUpBtn = document.getElementById('signUpBtn');
+    const userMenuBtn = document.getElementById('userMenuBtn');
+    const userNameDisplay = document.getElementById('userNameDisplay');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    if (currentUser) {
+      if (signInBtn) signInBtn.style.display = 'none';
+      if (signUpBtn) signUpBtn.style.display = 'none';
+      if (userMenuBtn) userMenuBtn.style.display = 'flex';
+      if (userNameDisplay) userNameDisplay.innerText = `👤 ${currentUser.fullName.split(' ')[0]}`;
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.removeItem('aiprephub_currentUser');
+          window.location.reload();
+        });
+      }
+    } else {
+      if (signInBtn) signInBtn.style.display = 'block';
+      if (signUpBtn) signUpBtn.style.display = 'block';
+      if (userMenuBtn) userMenuBtn.style.display = 'none';
+    }
+  }
+  updateAuthUI();
+</script>
 </body>
 </html>

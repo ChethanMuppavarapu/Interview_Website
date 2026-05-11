@@ -14,17 +14,17 @@
   <meta property="og:url" content="https://aiprephub.com/" />
   <meta property="og:title" content="AI Prep Hub – Master AI Interviews & Machine Learning" />
   <meta property="og:description" content="Free AI interview preparation, ML roadmaps, Python tutorials, and prompt engineering guides. Trusted by 50,000+ AI learners." />
-  <meta property="og:image" content="/assets/images/og-image.png" />
+  <meta property="og:image" content="https://aiprephub.com/frontend/assets/images/og-image.png" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AI Prep Hub – Master AI Interviews & Machine Learning" />
   <meta name="twitter:description" content="Free AI interview prep, ML roadmaps, Python tutorials. Land your dream AI job." />
-  <meta name="twitter:image" content="/assets/images/og-image.png" />
+  <meta name="twitter:image" content="https://aiprephub.com/frontend/assets/images/og-image.png" />
 
   <link rel="canonical" href="https://aiprephub.com/" />
-  <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon" />
-  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="icon" href="/frontend/assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/main.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -96,7 +96,7 @@
 <!-- NAVBAR -->
 <header class="navbar" role="banner">
   <nav class="nav-container" aria-label="Main navigation">
-    <a href="/" class="nav-logo" aria-label="AI Prep Hub Home">
+    <a href="/frontend/" class="nav-logo" aria-label="AI Prep Hub Home">
       <span class="logo-icon" aria-hidden="true">⬡</span>
       <span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span>
     </a>
@@ -106,26 +106,35 @@
     </button>
 
     <ul class="nav-menu" id="navMenu" role="list">
-      <li><a href="/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
+      <li><a href="/frontend/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
       <li class="nav-dropdown">
         <button class="nav-link dropdown-toggle" aria-expanded="false">Learn <span class="arrow" aria-hidden="true">▾</span></button>
         <ul class="dropdown-menu" role="list">
-          <li><a href="/pages/python-for-ai.html">Python for AI</a></li>
-          <li><a href="/pages/ai-roadmaps.html">AI Roadmaps</a></li>
-          <li><a href="/pages/prompt-engineering.html">Prompt Engineering</a></li>
-          <li><a href="/pages/ai-projects.html">AI Projects</a></li>
+          <li><a href="/frontend/pages/python-for-ai.html">Python for AI</a></li>
+          <li><a href="/frontend/pages/ai-roadmaps.html">AI Roadmaps</a></li>
+          <li><a href="/frontend/pages/prompt-engineering.html">Prompt Engineering</a></li>
+          <li><a href="/frontend/pages/ai-projects.html">AI Projects</a></li>
         </ul>
       </li>
-      <li><a href="/pages/coding-practice.html" class="nav-link">Coding Practice</a></li>
-      <li><a href="/pages/blog.html" class="nav-link">Blog</a></li>
-      <li><a href="/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
+      <li><a href="/frontend/pages/coding-practice.html" class="nav-link">Coding Practice</a></li>
+      <li><a href="/frontend/pages/blog.html" class="nav-link">Blog</a></li>
+      <li><a href="/frontend/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
     </ul>
 
     <div class="nav-search" role="search">
-      <form action="/pages/search.html" method="get">
+      <form action="/frontend/pages/search.html" method="get">
         <input type="search" name="q" placeholder="Search topics..." aria-label="Search topics" class="search-input" />
         <button type="submit" aria-label="Search" class="search-btn">🔍</button>
       </form>
+    </div>
+
+    <div style="margin-left: auto; display: flex; gap: 0.5rem;">
+      <a href="/frontend/pages/login.html" id="signInBtn" class="btn btn-secondary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign In</a>
+      <a href="/frontend/pages/register.html" id="signUpBtn" class="btn btn-primary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign Up</a>
+      <div id="userMenuBtn" style="display: none; align-items: center; gap: 1rem; padding: 0 1rem;">
+        <span id="userNameDisplay" style="color: var(--text); font-size: .9rem;"></span>
+        <button id="logoutBtn" style="background: transparent; color: var(--text-muted); cursor: pointer; font-size: .85rem; padding: .5rem 0.75rem; border-radius: 4px; transition: all .2s;" onmouseover="this.style.background='rgba(255,255,255,.07)'" onmouseout="this.style.background='transparent'">Logout</button>
+      </div>
     </div>
   </nav>
 </header>
@@ -152,8 +161,8 @@
         <strong>50,000+ learners</strong>.
       </p>
       <div class="hero-actions">
-        <a href="/pages/interview-questions.html" class="btn btn-primary">Start Interview Prep</a>
-        <a href="/pages/ai-roadmaps.html" class="btn btn-secondary">View Roadmaps</a>
+        <a href="/frontend/pages/interview-questions.html" class="btn btn-primary">Start Interview Prep</a>
+        <a href="/frontend/pages/ai-roadmaps.html" class="btn btn-secondary">View Roadmaps</a>
       </div>
       <div class="hero-stats" aria-label="Platform statistics">
         <div class="stat"><span class="stat-number">500+</span><span class="stat-label">Interview Q&A</span></div>
@@ -178,92 +187,92 @@
 
         <article class="category-card" role="listitem">
           <div class="card-icon" aria-hidden="true">🎯</div>
-          <h3 class="card-title"><a href="/pages/interview-questions.html">Interview Questions</a></h3>
+          <h3 class="card-title"><a href="/frontend/pages/interview-questions.html">Interview Questions</a></h3>
           <p class="card-desc">500+ curated questions across Python, ML, Deep Learning, NLP, and FastAPI with detailed answers.</p>
           <div class="card-tags">
             <span class="tag">Beginner</span>
             <span class="tag">Intermediate</span>
             <span class="tag">Advanced</span>
           </div>
-          <a href="/pages/interview-questions.html" class="card-link" aria-label="Explore Interview Questions">Explore →</a>
+          <a href="/frontend/pages/interview-questions.html" class="card-link" aria-label="Explore Interview Questions">Explore →</a>
         </article>
 
         <article class="category-card" role="listitem">
           <div class="card-icon" aria-hidden="true">🗺️</div>
-          <h3 class="card-title"><a href="/pages/ai-roadmaps.html">AI Roadmaps</a></h3>
+          <h3 class="card-title"><a href="/frontend/pages/ai-roadmaps.html">AI Roadmaps</a></h3>
           <p class="card-desc">Step-by-step visual learning paths for AI Engineer, ML Engineer, Data Scientist, and more.</p>
           <div class="card-tags">
             <span class="tag">Visual</span>
             <span class="tag">Structured</span>
           </div>
-          <a href="/pages/ai-roadmaps.html" class="card-link" aria-label="View AI Roadmaps">Explore →</a>
+          <a href="/frontend/pages/ai-roadmaps.html" class="card-link" aria-label="View AI Roadmaps">Explore →</a>
         </article>
 
         <article class="category-card" role="listitem">
           <div class="card-icon" aria-hidden="true">🐍</div>
-          <h3 class="card-title"><a href="/pages/python-for-ai.html">Python for AI</a></h3>
+          <h3 class="card-title"><a href="/frontend/pages/python-for-ai.html">Python for AI</a></h3>
           <p class="card-desc">Learn Python from basics to advanced AI libraries — NumPy, Pandas, Scikit-learn, TensorFlow, PyTorch.</p>
           <div class="card-tags">
             <span class="tag">Hands-on</span>
             <span class="tag">Projects</span>
           </div>
-          <a href="/pages/python-for-ai.html" class="card-link" aria-label="Learn Python for AI">Explore →</a>
+          <a href="/frontend/pages/python-for-ai.html" class="card-link" aria-label="Learn Python for AI">Explore →</a>
         </article>
 
         <article class="category-card" role="listitem">
           <div class="card-icon" aria-hidden="true">✨</div>
-          <h3 class="card-title"><a href="/pages/prompt-engineering.html">Prompt Engineering</a></h3>
+          <h3 class="card-title"><a href="/frontend/pages/prompt-engineering.html">Prompt Engineering</a></h3>
           <p class="card-desc">Master ChatGPT, Claude, and Gemini prompting. Learn chain-of-thought, few-shot, and RAG techniques.</p>
           <div class="card-tags">
             <span class="tag">ChatGPT</span>
             <span class="tag">Claude</span>
             <span class="tag">RAG</span>
           </div>
-          <a href="/pages/prompt-engineering.html" class="card-link" aria-label="Learn Prompt Engineering">Explore →</a>
+          <a href="/frontend/pages/prompt-engineering.html" class="card-link" aria-label="Learn Prompt Engineering">Explore →</a>
         </article>
 
         <article class="category-card" role="listitem">
           <div class="card-icon" aria-hidden="true">🧑‍💻</div>
-          <h3 class="card-title"><a href="/pages/coding-practice.html">Coding Practice</a></h3>
+          <h3 class="card-title"><a href="/frontend/pages/coding-practice.html">Coding Practice</a></h3>
           <p class="card-desc">Solve AI and ML coding problems. Python DSA, NumPy challenges, and algorithm questions.</p>
           <div class="card-tags">
             <span class="tag">DSA</span>
             <span class="tag">ML Coding</span>
           </div>
-          <a href="/pages/coding-practice.html" class="card-link" aria-label="Start Coding Practice">Explore →</a>
+          <a href="/frontend/pages/coding-practice.html" class="card-link" aria-label="Start Coding Practice">Explore →</a>
         </article>
 
         <article class="category-card" role="listitem">
           <div class="card-icon" aria-hidden="true">🎤</div>
-          <h3 class="card-title"><a href="/pages/mock-interview.html">Mock Interview</a></h3>
+          <h3 class="card-title"><a href="/frontend/pages/mock-interview.html">Mock Interview</a></h3>
           <p class="card-desc">Simulate real AI interviews with timed questions, scoring, and feedback. Practice makes perfect.</p>
           <div class="card-tags">
             <span class="tag">Timed</span>
             <span class="tag">Scored</span>
           </div>
-          <a href="/pages/mock-interview.html" class="card-link" aria-label="Start Mock Interview">Explore →</a>
+          <a href="/frontend/pages/mock-interview.html" class="card-link" aria-label="Start Mock Interview">Explore →</a>
         </article>
 
         <article class="category-card" role="listitem">
           <div class="card-icon" aria-hidden="true">💼</div>
-          <h3 class="card-title"><a href="/pages/resume-ats.html">Resume & ATS</a></h3>
+          <h3 class="card-title"><a href="/frontend/pages/resume-ats.html">Resume & ATS</a></h3>
           <p class="card-desc">Create ATS-friendly AI/ML resumes. Templates, tips, and keyword optimization for top companies.</p>
           <div class="card-tags">
             <span class="tag">Templates</span>
             <span class="tag">ATS Tips</span>
           </div>
-          <a href="/pages/resume-ats.html" class="card-link" aria-label="Optimize your Resume">Explore →</a>
+          <a href="/frontend/pages/resume-ats.html" class="card-link" aria-label="Optimize your Resume">Explore →</a>
         </article>
 
         <article class="category-card" role="listitem">
           <div class="card-icon" aria-hidden="true">🚀</div>
-          <h3 class="card-title"><a href="/pages/ai-projects.html">AI Projects</a></h3>
+          <h3 class="card-title"><a href="/frontend/pages/ai-projects.html">AI Projects</a></h3>
           <p class="card-desc">Build portfolio-worthy AI projects. Step-by-step guides with source code for beginners to advanced.</p>
           <div class="card-tags">
             <span class="tag">Portfolio</span>
             <span class="tag">Source Code</span>
           </div>
-          <a href="/pages/ai-projects.html" class="card-link" aria-label="Build AI Projects">Explore →</a>
+          <a href="/frontend/pages/ai-projects.html" class="card-link" aria-label="Build AI Projects">Explore →</a>
         </article>
 
       </div>
@@ -275,7 +284,7 @@
     <div class="container">
       <div class="section-header">
         <h2 id="blog-heading" class="section-title">Latest from the Blog</h2>
-        <a href="/pages/blog.html" class="view-all-link" aria-label="View all blog posts">View All Articles →</a>
+        <a href="/frontend/pages/blog.html" class="view-all-link" aria-label="View all blog posts">View All Articles →</a>
       </div>
       <div class="blog-grid">
 
@@ -285,12 +294,12 @@
             <time datetime="2025-04-15" class="blog-date">Apr 15, 2025</time>
           </div>
           <h3 class="blog-title">
-            <a href="/pages/blog/top-50-ml-interview-questions.html">Top 50 Machine Learning Interview Questions Answered (2025)</a>
+            <a href="/frontend/pages/blog/top-50-ml-interview-questions.html">Top 50 Machine Learning Interview Questions Answered (2025)</a>
           </h3>
           <p class="blog-excerpt">A comprehensive guide to the most common ML interview questions asked at Google, Amazon, Meta, and other top tech companies in 2025...</p>
           <div class="blog-footer">
             <span class="read-time">⏱ 12 min read</span>
-            <a href="/pages/blog/top-50-ml-interview-questions.html" class="read-more" aria-label="Read Top 50 ML Questions">Read More →</a>
+            <a href="/frontend/pages/blog/top-50-ml-interview-questions.html" class="read-more" aria-label="Read Top 50 ML Questions">Read More →</a>
           </div>
         </article>
 
@@ -300,12 +309,12 @@
             <time datetime="2025-04-10" class="blog-date">Apr 10, 2025</time>
           </div>
           <h3 class="blog-title">
-            <a href="/pages/blog/python-for-machine-learning-beginners.html">Python for Machine Learning: Complete Beginner's Guide 2025</a>
+            <a href="/frontend/pages/blog/python-for-machine-learning-beginners.html">Python for Machine Learning: Complete Beginner's Guide 2025</a>
           </h3>
           <p class="blog-excerpt">Everything you need to know about Python for machine learning — from NumPy basics to building your first ML model with Scikit-learn...</p>
           <div class="blog-footer">
             <span class="read-time">⏱ 15 min read</span>
-            <a href="/pages/blog/python-for-machine-learning-beginners.html" class="read-more">Read More →</a>
+            <a href="/frontend/pages/blog/python-for-machine-learning-beginners.html" class="read-more">Read More →</a>
           </div>
         </article>
 
@@ -315,12 +324,12 @@
             <time datetime="2025-04-05" class="blog-date">Apr 5, 2025</time>
           </div>
           <h3 class="blog-title">
-            <a href="/pages/blog/prompt-engineering-guide.html">Prompt Engineering Guide: From Zero to Expert (Practical Examples)</a>
+            <a href="/frontend/pages/blog/prompt-engineering-guide.html">Prompt Engineering Guide: From Zero to Expert (Practical Examples)</a>
           </h3>
           <p class="blog-excerpt">Master prompt engineering techniques including chain-of-thought, few-shot prompting, and RAG. Real examples with ChatGPT and Claude...</p>
           <div class="blog-footer">
             <span class="read-time">⏱ 10 min read</span>
-            <a href="/pages/blog/prompt-engineering-guide.html" class="read-more">Read More →</a>
+            <a href="/frontend/pages/blog/prompt-engineering-guide.html" class="read-more">Read More →</a>
           </div>
         </article>
 
@@ -333,18 +342,18 @@
     <div class="container">
       <h2 id="topics-heading" class="section-title">Interview Topics</h2>
       <div class="topics-grid" role="list">
-        <a href="/pages/interview-questions.html?topic=python" class="topic-pill" role="listitem">Python</a>
-        <a href="/pages/interview-questions.html?topic=machine-learning" class="topic-pill" role="listitem">Machine Learning</a>
-        <a href="/pages/interview-questions.html?topic=deep-learning" class="topic-pill" role="listitem">Deep Learning</a>
-        <a href="/pages/interview-questions.html?topic=nlp" class="topic-pill" role="listitem">NLP</a>
-        <a href="/pages/interview-questions.html?topic=fastapi" class="topic-pill" role="listitem">FastAPI</a>
-        <a href="/pages/interview-questions.html?topic=data-science" class="topic-pill" role="listitem">Data Science</a>
-        <a href="/pages/interview-questions.html?topic=computer-vision" class="topic-pill" role="listitem">Computer Vision</a>
-        <a href="/pages/interview-questions.html?topic=llm" class="topic-pill" role="listitem">LLMs</a>
-        <a href="/pages/interview-questions.html?topic=mlops" class="topic-pill" role="listitem">MLOps</a>
-        <a href="/pages/interview-questions.html?topic=statistics" class="topic-pill" role="listitem">Statistics</a>
-        <a href="/pages/interview-questions.html?topic=sql" class="topic-pill" role="listitem">SQL for Data</a>
-        <a href="/pages/interview-questions.html?topic=transformers" class="topic-pill" role="listitem">Transformers</a>
+        <a href="/frontend/pages/interview-questions.html?topic=python" class="topic-pill" role="listitem">Python</a>
+        <a href="/frontend/pages/interview-questions.html?topic=machine-learning" class="topic-pill" role="listitem">Machine Learning</a>
+        <a href="/frontend/pages/interview-questions.html?topic=deep-learning" class="topic-pill" role="listitem">Deep Learning</a>
+        <a href="/frontend/pages/interview-questions.html?topic=nlp" class="topic-pill" role="listitem">NLP</a>
+        <a href="/frontend/pages/interview-questions.html?topic=fastapi" class="topic-pill" role="listitem">FastAPI</a>
+        <a href="/frontend/pages/interview-questions.html?topic=data-science" class="topic-pill" role="listitem">Data Science</a>
+        <a href="/frontend/pages/interview-questions.html?topic=computer-vision" class="topic-pill" role="listitem">Computer Vision</a>
+        <a href="/frontend/pages/interview-questions.html?topic=llm" class="topic-pill" role="listitem">LLMs</a>
+        <a href="/frontend/pages/interview-questions.html?topic=mlops" class="topic-pill" role="listitem">MLOps</a>
+        <a href="/frontend/pages/interview-questions.html?topic=statistics" class="topic-pill" role="listitem">Statistics</a>
+        <a href="/frontend/pages/interview-questions.html?topic=sql" class="topic-pill" role="listitem">SQL for Data</a>
+        <a href="/frontend/pages/interview-questions.html?topic=transformers" class="topic-pill" role="listitem">Transformers</a>
       </div>
     </div>
   </section>
@@ -406,8 +415,8 @@
         <h2 id="cta-heading">Ready to Land Your Dream AI Job?</h2>
         <p>Join 50,000+ learners who are preparing smarter with AI Prep Hub. Free, structured, and beginner-friendly.</p>
         <div class="cta-actions">
-          <a href="/pages/interview-questions.html" class="btn btn-primary btn-lg">Start Preparing Free →</a>
-          <a href="/pages/ai-roadmaps.html" class="btn btn-outline btn-lg">View Roadmaps</a>
+          <a href="/frontend/pages/interview-questions.html" class="btn btn-primary btn-lg">Start Preparing Free →</a>
+          <a href="/frontend/pages/ai-roadmaps.html" class="btn btn-outline btn-lg">View Roadmaps</a>
         </div>
       </div>
     </div>
@@ -420,7 +429,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" class="nav-logo" aria-label="AI Prep Hub">
+        <a href="/frontend/" class="nav-logo" aria-label="AI Prep Hub">
           <span class="logo-icon" aria-hidden="true">⬡</span>
           <span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span>
         </a>
@@ -430,40 +439,40 @@
       <nav class="footer-col" aria-label="Preparation resources">
         <h3 class="footer-heading">Preparation</h3>
         <ul role="list">
-          <li><a href="/pages/interview-questions.html">Interview Questions</a></li>
-          <li><a href="/pages/mock-interview.html">Mock Interview</a></li>
-          <li><a href="/pages/coding-practice.html">Coding Practice</a></li>
-          <li><a href="/pages/resume-ats.html">Resume & ATS</a></li>
+          <li><a href="/frontend/pages/interview-questions.html">Interview Questions</a></li>
+          <li><a href="/frontend/pages/mock-interview.html">Mock Interview</a></li>
+          <li><a href="/frontend/pages/coding-practice.html">Coding Practice</a></li>
+          <li><a href="/frontend/pages/resume-ats.html">Resume & ATS</a></li>
         </ul>
       </nav>
 
       <nav class="footer-col" aria-label="Learning resources">
         <h3 class="footer-heading">Learn</h3>
         <ul role="list">
-          <li><a href="/pages/python-for-ai.html">Python for AI</a></li>
-          <li><a href="/pages/ai-roadmaps.html">AI Roadmaps</a></li>
-          <li><a href="/pages/prompt-engineering.html">Prompt Engineering</a></li>
-          <li><a href="/pages/ai-projects.html">AI Projects</a></li>
+          <li><a href="/frontend/pages/python-for-ai.html">Python for AI</a></li>
+          <li><a href="/frontend/pages/ai-roadmaps.html">AI Roadmaps</a></li>
+          <li><a href="/frontend/pages/prompt-engineering.html">Prompt Engineering</a></li>
+          <li><a href="/frontend/pages/ai-projects.html">AI Projects</a></li>
         </ul>
       </nav>
 
       <nav class="footer-col" aria-label="Company information">
         <h3 class="footer-heading">Company</h3>
         <ul role="list">
-          <li><a href="/pages/about.html">About Us</a></li>
-          <li><a href="/pages/blog.html">Blog</a></li>
-          <li><a href="/pages/contact.html">Contact</a></li>
-          <li><a href="/pages/resources.html">Resources</a></li>
+          <li><a href="/frontend/pages/about.html">About Us</a></li>
+          <li><a href="/frontend/pages/blog.html">Blog</a></li>
+          <li><a href="/frontend/pages/contact.html">Contact</a></li>
+          <li><a href="/frontend/pages/resources.html">Resources</a></li>
         </ul>
       </nav>
 
       <nav class="footer-col" aria-label="Legal information">
         <h3 class="footer-heading">Legal</h3>
         <ul role="list">
-          <li><a href="/pages/privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="/pages/terms.html">Terms & Conditions</a></li>
-          <li><a href="/pages/disclaimer.html">Disclaimer</a></li>
-          <li><a href="/sitemap.xml">Sitemap</a></li>
+          <li><a href="/frontend/pages/privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="/frontend/pages/terms.html">Terms & Conditions</a></li>
+          <li><a href="/frontend/pages/disclaimer.html">Disclaimer</a></li>
+          <li><a href="/frontend/sitemap.xml">Sitemap</a></li>
         </ul>
       </nav>
     </div>
@@ -475,6 +484,40 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js" defer></script>
+<script src="/frontend/assets/js/main.js" defer></script>
+<script>
+  // ===== AUTHENTICATION UI =====
+  function updateAuthUI() {
+    const currentUser = JSON.parse(localStorage.getItem('aiprephub_currentUser'));
+    const signInBtn = document.getElementById('signInBtn');
+    const signUpBtn = document.getElementById('signUpBtn');
+    const userMenuBtn = document.getElementById('userMenuBtn');
+    const userNameDisplay = document.getElementById('userNameDisplay');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    if (currentUser) {
+      // User is logged in
+      signInBtn.style.display = 'none';
+      signUpBtn.style.display = 'none';
+      userMenuBtn.style.display = 'flex';
+      userNameDisplay.innerText = `👤 ${currentUser.fullName.split(' ')[0]}`;
+      
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.removeItem('aiprephub_currentUser');
+          window.location.reload();
+        });
+      }
+    } else {
+      // User is not logged in
+      signInBtn.style.display = 'block';
+      signUpBtn.style.display = 'block';
+      if (userMenuBtn) userMenuBtn.style.display = 'none';
+    }
+  }
+
+  updateAuthUI();
+</script>
 </body>
 </html>

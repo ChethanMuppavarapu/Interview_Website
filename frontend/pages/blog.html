@@ -6,7 +6,7 @@
   <meta name="description" content="AI Prep Hub Blog — In-depth articles on machine learning, AI interview prep, Python for AI, prompt engineering, and AI career tips." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://aiprephub.com/pages/blog.html" />
-  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <title>AI & ML Blog — Tutorials, Guides & Interview Tips | AI Prep Hub</title>
 
@@ -26,20 +26,28 @@
 
 <header class="navbar">
   <nav class="nav-container">
-    <a href="/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
+    <a href="/frontend/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
     <ul class="nav-menu" id="navMenu">
-      <li><a href="/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
-      <li><a href="/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
-      <li><a href="/pages/blog.html" class="nav-link" aria-current="page">Blog</a></li>
-      <li><a href="/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
+      <li><a href="/frontend/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
+      <li><a href="/frontend/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
+      <li><a href="/frontend/pages/blog.html" class="nav-link" aria-current="page">Blog</a></li>
+      <li><a href="/frontend/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
     </ul>
+    <div style="margin-left: auto; display: flex; gap: 0.5rem;">
+      <a href="/frontend/pages/login.html" id="signInBtn" class="btn btn-secondary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign In</a>
+      <a href="/frontend/pages/register.html" id="signUpBtn" class="btn btn-primary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign Up</a>
+      <div id="userMenuBtn" style="display: none; align-items: center; gap: 1rem; padding: 0 1rem;">
+        <span id="userNameDisplay" style="color: var(--text); font-size: .9rem;"></span>
+        <button id="logoutBtn" style="background: transparent; color: var(--text-muted); cursor: pointer; font-size: .85rem; padding: .5rem 0.75rem; border-radius: 4px; transition: all .2s;" onmouseover="this.style.background='rgba(255,255,255,.07)'" onmouseout="this.style.background='transparent'">Logout</button>
+      </div>
+    </div>
   </nav>
 </header>
 
 <main id="main-content">
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-    <ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-hidden="true">›</li><li aria-current="page">Blog</li></ol>
+    <ol class="breadcrumb"><li><a href="/frontend/">Home</a></li><li aria-hidden="true">›</li><li aria-current="page">Blog</li></ol>
   </nav>
 
   <section class="page-header">
@@ -67,14 +75,14 @@
         <!-- Featured Post -->
         <article class="blog-featured-card" data-cat="ml-interview">
           <div class="featured-label">📌 Featured Article</div>
-          <h2 class="featured-title"><a href="/pages/blog/top-50-ml-interview-questions.html">Top 50 Machine Learning Interview Questions Answered (2025)</a></h2>
+          <h2 class="featured-title"><a href="/frontend/pages/blog/top-50-ml-interview-questions.html">Top 50 Machine Learning Interview Questions Answered (2025)</a></h2>
           <p class="featured-excerpt">A comprehensive, up-to-date guide covering the most commonly asked ML interview questions at Google, Amazon, Meta, Microsoft and other top AI companies. Includes questions on algorithms, statistics, deep learning, and system design — with detailed answers you can actually use.</p>
           <div class="featured-meta">
             <span class="blog-category">ML Interview</span>
             <time datetime="2025-04-15">April 15, 2025</time>
             <span class="read-time">⏱ 12 min read</span>
           </div>
-          <a href="/pages/blog/top-50-ml-interview-questions.html" class="btn btn-primary" style="margin-top:1rem;">Read Article →</a>
+          <a href="/frontend/pages/blog/top-50-ml-interview-questions.html" class="btn btn-primary" style="margin-top:1rem;">Read Article →</a>
         </article>
 
         <!-- Blog Grid -->
@@ -86,10 +94,10 @@
               <time datetime="2025-04-10">Apr 10, 2025</time>
               <span class="read-time">⏱ 15 min</span>
             </div>
-            <h3 class="blog-title"><a href="/pages/blog/python-for-machine-learning-beginners.html">Python for Machine Learning: Complete Beginner's Guide 2025</a></h3>
+            <h3 class="blog-title"><a href="/frontend/pages/blog/python-for-machine-learning-beginners.html">Python for Machine Learning: Complete Beginner's Guide 2025</a></h3>
             <p class="blog-excerpt">Everything you need to know about Python for ML — from NumPy basics to training your first scikit-learn model. Includes practical code examples and exercises.</p>
             <div class="card-tags"><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span></div>
-            <a href="/pages/blog/python-for-machine-learning-beginners.html" class="read-more">Read More →</a>
+            <a href="/frontend/pages/blog/python-for-machine-learning-beginners.html" class="read-more">Read More →</a>
           </article>
 
           <article class="blog-card-full" data-cat="prompt-engineering">
@@ -98,10 +106,10 @@
               <time datetime="2025-04-05">Apr 5, 2025</time>
               <span class="read-time">⏱ 10 min</span>
             </div>
-            <h3 class="blog-title"><a href="/pages/blog/prompt-engineering-guide.html">Prompt Engineering Guide: From Zero to Expert (Practical Examples)</a></h3>
+            <h3 class="blog-title"><a href="/frontend/pages/blog/prompt-engineering-guide.html">Prompt Engineering Guide: From Zero to Expert (Practical Examples)</a></h3>
             <p class="blog-excerpt">Master the art of prompting with ChatGPT and Claude. Learn chain-of-thought, few-shot, role prompting, and RAG with real-world examples.</p>
             <div class="card-tags"><span class="tag">ChatGPT</span><span class="tag">Claude</span><span class="tag">RAG</span></div>
-            <a href="/pages/blog/prompt-engineering-guide.html" class="read-more">Read More →</a>
+            <a href="/frontend/pages/blog/prompt-engineering-guide.html" class="read-more">Read More →</a>
           </article>
 
           <article class="blog-card-full" data-cat="career">
@@ -110,10 +118,10 @@
               <time datetime="2025-03-28">Mar 28, 2025</time>
               <span class="read-time">⏱ 8 min</span>
             </div>
-            <h3 class="blog-title"><a href="/pages/blog/how-to-become-ai-engineer.html">How to Become an AI Engineer in 2025: The Complete Roadmap</a></h3>
+            <h3 class="blog-title"><a href="/frontend/pages/blog/how-to-become-ai-engineer.html">How to Become an AI Engineer in 2025: The Complete Roadmap</a></h3>
             <p class="blog-excerpt">Step-by-step guide from zero to landing your first AI engineering role. Covers skills, learning order, portfolio projects, and salary expectations.</p>
             <div class="card-tags"><span class="tag">Career</span><span class="tag">Roadmap</span></div>
-            <a href="/pages/blog/how-to-become-ai-engineer.html" class="read-more">Read More →</a>
+            <a href="/frontend/pages/blog/how-to-become-ai-engineer.html" class="read-more">Read More →</a>
           </article>
 
           <article class="blog-card-full" data-cat="ml-interview">
@@ -122,10 +130,10 @@
               <time datetime="2025-03-20">Mar 20, 2025</time>
               <span class="read-time">⏱ 9 min</span>
             </div>
-            <h3 class="blog-title"><a href="/pages/blog/python-interview-questions-data-science.html">50 Python Interview Questions for Data Scientists (2025)</a></h3>
+            <h3 class="blog-title"><a href="/frontend/pages/blog/python-interview-questions-data-science.html">50 Python Interview Questions for Data Scientists (2025)</a></h3>
             <p class="blog-excerpt">Frequently asked Python questions in data science interviews. Covers list comprehensions, generators, decorators, pandas tricks, and more.</p>
             <div class="card-tags"><span class="tag">Python</span><span class="tag">Data Science</span></div>
-            <a href="/pages/blog/python-interview-questions-data-science.html" class="read-more">Read More →</a>
+            <a href="/frontend/pages/blog/python-interview-questions-data-science.html" class="read-more">Read More →</a>
           </article>
 
           <article class="blog-card-full" data-cat="projects">
@@ -134,10 +142,10 @@
               <time datetime="2025-03-15">Mar 15, 2025</time>
               <span class="read-time">⏱ 14 min</span>
             </div>
-            <h3 class="blog-title"><a href="/pages/blog/top-ai-projects-for-beginners.html">10 AI Projects for Your Portfolio (With Source Code)</a></h3>
+            <h3 class="blog-title"><a href="/frontend/pages/blog/top-ai-projects-for-beginners.html">10 AI Projects for Your Portfolio (With Source Code)</a></h3>
             <p class="blog-excerpt">Build impressive AI projects that will stand out in job applications. Includes sentiment analysis, image classifier, chatbot, recommendation system and more.</p>
             <div class="card-tags"><span class="tag">Portfolio</span><span class="tag">Beginner</span><span class="tag">Python</span></div>
-            <a href="/pages/blog/top-ai-projects-for-beginners.html" class="read-more">Read More →</a>
+            <a href="/frontend/pages/blog/top-ai-projects-for-beginners.html" class="read-more">Read More →</a>
           </article>
 
           <article class="blog-card-full" data-cat="ml-interview">
@@ -146,10 +154,10 @@
               <time datetime="2025-03-10">Mar 10, 2025</time>
               <span class="read-time">⏱ 11 min</span>
             </div>
-            <h3 class="blog-title"><a href="/pages/blog/deep-learning-interview-questions.html">30 Deep Learning Interview Questions (With Detailed Answers)</a></h3>
+            <h3 class="blog-title"><a href="/frontend/pages/blog/deep-learning-interview-questions.html">30 Deep Learning Interview Questions (With Detailed Answers)</a></h3>
             <p class="blog-excerpt">Covers CNNs, RNNs, LSTMs, Transformers, backpropagation, batch normalization, and regularization techniques asked at top AI companies.</p>
             <div class="card-tags"><span class="tag">Deep Learning</span><span class="tag">PyTorch</span></div>
-            <a href="/pages/blog/deep-learning-interview-questions.html" class="read-more">Read More →</a>
+            <a href="/frontend/pages/blog/deep-learning-interview-questions.html" class="read-more">Read More →</a>
           </article>
 
         </div><!-- end blog-grid-full -->
@@ -186,10 +194,10 @@
         <div class="sidebar-widget">
           <h2 class="sidebar-widget-title">Popular Articles</h2>
           <ul class="popular-posts">
-            <li><a href="/pages/blog/top-50-ml-interview-questions.html">Top 50 ML Interview Questions</a><span class="pop-views">12.4K views</span></li>
-            <li><a href="/pages/blog/python-for-machine-learning-beginners.html">Python for ML Beginners</a><span class="pop-views">9.1K views</span></li>
-            <li><a href="/pages/blog/prompt-engineering-guide.html">Prompt Engineering Guide</a><span class="pop-views">7.8K views</span></li>
-            <li><a href="/pages/blog/how-to-become-ai-engineer.html">How to Become AI Engineer</a><span class="pop-views">6.2K views</span></li>
+            <li><a href="/frontend/pages/blog/top-50-ml-interview-questions.html">Top 50 ML Interview Questions</a><span class="pop-views">12.4K views</span></li>
+            <li><a href="/frontend/pages/blog/python-for-machine-learning-beginners.html">Python for ML Beginners</a><span class="pop-views">9.1K views</span></li>
+            <li><a href="/frontend/pages/blog/prompt-engineering-guide.html">Prompt Engineering Guide</a><span class="pop-views">7.8K views</span></li>
+            <li><a href="/frontend/pages/blog/how-to-become-ai-engineer.html">How to Become AI Engineer</a><span class="pop-views">6.2K views</span></li>
           </ul>
         </div>
 
@@ -197,9 +205,9 @@
         <div class="sidebar-widget">
           <h2 class="sidebar-widget-title">Start Preparing</h2>
           <div style="display:flex;flex-direction:column;gap:0.5rem;">
-            <a href="/pages/interview-questions.html" class="btn btn-primary" style="text-align:center;">🎯 Interview Questions</a>
-            <a href="/pages/mock-interview.html" class="btn btn-secondary" style="text-align:center;">🎤 Mock Interview</a>
-            <a href="/pages/ai-roadmaps.html" class="btn btn-secondary" style="text-align:center;">🗺️ View Roadmaps</a>
+            <a href="/frontend/pages/interview-questions.html" class="btn btn-primary" style="text-align:center;">🎯 Interview Questions</a>
+            <a href="/frontend/pages/mock-interview.html" class="btn btn-secondary" style="text-align:center;">🎤 Mock Interview</a>
+            <a href="/frontend/pages/ai-roadmaps.html" class="btn btn-secondary" style="text-align:center;">🗺️ View Roadmaps</a>
           </div>
         </div>
 
@@ -211,7 +219,7 @@
 <footer class="footer">
   <div class="container">
     <div class="footer-bottom" style="border-top:none;padding-top:0;margin-top:2rem;">
-      <p>© 2025 AI Prep Hub. <a href="/pages/privacy-policy.html">Privacy</a> · <a href="/pages/terms.html">Terms</a> · <a href="/">Home</a></p>
+      <p>© 2025 AI Prep Hub. <a href="/frontend/pages/privacy-policy.html">Privacy</a> · <a href="/frontend/pages/terms.html">Terms</a> · <a href="/frontend/">Home</a></p>
     </div>
   </div>
 </footer>
@@ -285,7 +293,36 @@ document.querySelectorAll('.blog-filter .filter-btn').forEach(btn => {
     });
   });
 });
+
+// Auth UI
+function updateAuthUI() {
+  const currentUser = JSON.parse(localStorage.getItem('aiprephub_currentUser'));
+  const signInBtn = document.getElementById('signInBtn');
+  const signUpBtn = document.getElementById('signUpBtn');
+  const userMenuBtn = document.getElementById('userMenuBtn');
+  const userNameDisplay = document.getElementById('userNameDisplay');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  if (currentUser) {
+    if (signInBtn) signInBtn.style.display = 'none';
+    if (signUpBtn) signUpBtn.style.display = 'none';
+    if (userMenuBtn) userMenuBtn.style.display = 'flex';
+    if (userNameDisplay) userNameDisplay.innerText = `👤 ${currentUser.fullName.split(' ')[0]}`;
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.removeItem('aiprephub_currentUser');
+        window.location.reload();
+      });
+    }
+  } else {
+    if (signInBtn) signInBtn.style.display = 'block';
+    if (signUpBtn) signUpBtn.style.display = 'block';
+    if (userMenuBtn) userMenuBtn.style.display = 'none';
+  }
+}
+updateAuthUI();
 </script>
-<script src="/assets/js/main.js" defer></script>
+<script src="/frontend/assets/js/main.js" defer></script>
 </body>
 </html>

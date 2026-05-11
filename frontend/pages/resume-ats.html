@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create ATS-friendly AI and ML resumes. Templates, keyword optimization, and tips to land interviews at top tech companies." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://aiprephub.com/pages/resume-ats.html" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Resume & ATS Optimization | AI Prep Hub</title>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="navbar">
+  <nav class="nav-container" aria-label="Main navigation">
+    <a href="/frontend/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="/frontend/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
+      <li><a href="/frontend/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
+      <li><a href="/frontend/pages/blog.html" class="nav-link">Blog</a></li>
+      <li><a href="/frontend/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
+    </ul>
+    <div style="margin-left: auto; display: flex; gap: 0.5rem;">
+      <a href="/frontend/pages/login.html" id="signInBtn" class="btn btn-secondary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign In</a>
+      <a href="/frontend/pages/register.html" id="signUpBtn" class="btn btn-primary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign Up</a>
+      <div id="userMenuBtn" style="display: none; align-items: center; gap: 1rem; padding: 0 1rem;">
+        <span id="userNameDisplay" style="color: var(--text); font-size: .9rem;"></span>
+        <button id="logoutBtn" style="background: transparent; color: var(--text-muted); cursor: pointer; font-size: .85rem; padding: .5rem 0.75rem; border-radius: 4px; transition: all .2s;" onmouseover="this.style.background='rgba(255,255,255,.07)'" onmouseout="this.style.background='transparent'">Logout</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <ol class="breadcrumb">
+      <li><a href="/frontend/">Home</a></li>
+      <li aria-hidden="true">›</li>
+      <li aria-current="page">Resume & ATS</li>
+    </ol>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">💼 Resume & ATS Optimization</h1>
+      <p class="page-subtitle">Create ATS-friendly resumes that get past applicant tracking systems. Templates, keyword optimization, and expert tips for AI/ML roles.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="page-content">
+        <h2>Coming Soon</h2>
+        <p>Our resume optimization guide with templates, ATS scanners, and keyword suggestions is coming soon.</p>
+        <p>Learn interview strategies from our <a href="/frontend/pages/interview-questions.html">Interview Questions</a> section in the meantime.</p>
+        <a href="/frontend/pages/mock-interview.html" class="btn btn-primary">Practice Mock Interviews →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>AI Prep Hub</h3>
+        <ul>
+          <li><a href="/frontend/">Home</a></li>
+          <li><a href="/frontend/pages/interview-questions.html">Interview Questions</a></li>
+          <li><a href="/frontend/pages/ai-roadmaps.html">AI Roadmaps</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 AI Prep Hub. <a href="/frontend/pages/privacy-policy.html">Privacy</a> · <a href="/frontend/pages/terms.html">Terms</a> · <a href="/frontend/">Home</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/frontend/assets/js/main.js" defer></script>
+<script>
+  function updateAuthUI() {
+    const currentUser = JSON.parse(localStorage.getItem('aiprephub_currentUser'));
+    const signInBtn = document.getElementById('signInBtn');
+    const signUpBtn = document.getElementById('signUpBtn');
+    const userMenuBtn = document.getElementById('userMenuBtn');
+    const userNameDisplay = document.getElementById('userNameDisplay');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    if (currentUser) {
+      if (signInBtn) signInBtn.style.display = 'none';
+      if (signUpBtn) signUpBtn.style.display = 'none';
+      if (userMenuBtn) userMenuBtn.style.display = 'flex';
+      if (userNameDisplay) userNameDisplay.innerText = `👤 ${currentUser.fullName.split(' ')[0]}`;
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.removeItem('aiprephub_currentUser');
+          window.location.reload();
+        });
+      }
+    } else {
+      if (signInBtn) signInBtn.style.display = 'block';
+      if (signUpBtn) signUpBtn.style.display = 'block';
+      if (userMenuBtn) userMenuBtn.style.display = 'none';
+    }
+  }
+  updateAuthUI();
+</script>
+</body>
+</html>

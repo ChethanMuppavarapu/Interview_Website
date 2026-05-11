@@ -6,7 +6,7 @@
   <meta name="description" content="Learn Python for AI and Machine Learning — complete guide covering NumPy, Pandas, Matplotlib, Scikit-learn, PyTorch basics. Free tutorials with code examples." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://aiprephub.com/pages/python-for-ai.html" />
-  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <title>Python for AI & Machine Learning — Complete Guide | AI Prep Hub</title>
 </head>
@@ -14,20 +14,28 @@
 <a href="#main-content" class="skip-link">Skip to main content</a>
 <header class="navbar">
   <nav class="nav-container">
-    <a href="/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
+    <a href="/frontend/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
     <ul class="nav-menu" id="navMenu">
-      <li><a href="/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
-      <li><a href="/pages/python-for-ai.html" class="nav-link" aria-current="page">Python for AI</a></li>
-      <li><a href="/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
-      <li><a href="/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
+      <li><a href="/frontend/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
+      <li><a href="/frontend/pages/python-for-ai.html" class="nav-link" aria-current="page">Python for AI</a></li>
+      <li><a href="/frontend/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
+      <li><a href="/frontend/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
     </ul>
+    <div style="margin-left: auto; display: flex; gap: 0.5rem;">
+      <a href="/frontend/pages/login.html" id="signInBtn" class="btn btn-secondary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign In</a>
+      <a href="/frontend/pages/register.html" id="signUpBtn" class="btn btn-primary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign Up</a>
+      <div id="userMenuBtn" style="display: none; align-items: center; gap: 1rem; padding: 0 1rem;">
+        <span id="userNameDisplay" style="color: var(--text); font-size: .9rem;"></span>
+        <button id="logoutBtn" style="background: transparent; color: var(--text-muted); cursor: pointer; font-size: .85rem; padding: .5rem 0.75rem; border-radius: 4px; transition: all .2s;" onmouseover="this.style.background='rgba(255,255,255,.07)'" onmouseout="this.style.background='transparent'">Logout</button>
+      </div>
+    </div>
   </nav>
 </header>
 
 <main id="main-content">
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-    <ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-hidden="true">›</li><li aria-current="page">Python for AI</li></ol>
+    <ol class="breadcrumb"><li><a href="/frontend/">Home</a></li><li aria-hidden="true">›</li><li aria-current="page">Python for AI</li></ol>
   </nav>
 
   <section class="page-header">
@@ -54,7 +62,7 @@
         </ul>
         <div class="sidebar-cta">
           <p>Practice Python interview questions</p>
-          <a href="/pages/interview-questions.html?topic=python" class="btn btn-primary" style="width:100%;text-align:center;margin-top:.5rem;">Python Q&A →</a>
+          <a href="/frontend/pages/interview-questions.html?topic=python" class="btn btn-primary" style="width:100%;text-align:center;margin-top:.5rem;">Python Q&A →</a>
         </div>
       </nav>
 
@@ -350,7 +358,7 @@ for epoch in range(num_epochs):
             <div class="tip-card"><span class="tip-icon" aria-hidden="true">✅</span><div><strong>Use Pipelines</strong><p>Always mention sklearn Pipelines for ML code to show you understand data leakage and production best practices.</p></div></div>
           </div>
           <div style="text-align:center;margin-top:2rem;">
-            <a href="/pages/interview-questions.html?topic=python" class="btn btn-primary btn-lg">Practice Python Interview Questions →</a>
+            <a href="/frontend/pages/interview-questions.html?topic=python" class="btn btn-primary btn-lg">Practice Python Interview Questions →</a>
           </div>
         </section>
 
@@ -362,7 +370,7 @@ for epoch in range(num_epochs):
 <footer class="footer">
   <div class="container">
     <div class="footer-bottom" style="border-top:none;padding-top:0;margin-top:2rem;">
-      <p>© 2025 AI Prep Hub. <a href="/pages/privacy-policy.html">Privacy</a> · <a href="/pages/terms.html">Terms</a> · <a href="/">Home</a></p>
+      <p>© 2025 AI Prep Hub. <a href="/frontend/pages/privacy-policy.html">Privacy</a> · <a href="/frontend/pages/terms.html">Terms</a> · <a href="/frontend/">Home</a></p>
     </div>
   </div>
 </footer>
@@ -416,6 +424,35 @@ const observer = new IntersectionObserver((entries) => {
 }, { rootMargin: '-30% 0px -60% 0px' });
 sections.forEach(s => observer.observe(s));
 </script>
-<script src="/assets/js/main.js" defer></script>
+<script src="/frontend/assets/js/main.js" defer></script>
+<script>
+  function updateAuthUI() {
+    const currentUser = JSON.parse(localStorage.getItem('aiprephub_currentUser'));
+    const signInBtn = document.getElementById('signInBtn');
+    const signUpBtn = document.getElementById('signUpBtn');
+    const userMenuBtn = document.getElementById('userMenuBtn');
+    const userNameDisplay = document.getElementById('userNameDisplay');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    if (currentUser) {
+      if (signInBtn) signInBtn.style.display = 'none';
+      if (signUpBtn) signUpBtn.style.display = 'none';
+      if (userMenuBtn) userMenuBtn.style.display = 'flex';
+      if (userNameDisplay) userNameDisplay.innerText = `👤 ${currentUser.fullName.split(' ')[0]}`;
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.removeItem('aiprephub_currentUser');
+          window.location.reload();
+        });
+      }
+    } else {
+      if (signInBtn) signInBtn.style.display = 'block';
+      if (signUpBtn) signUpBtn.style.display = 'block';
+      if (userMenuBtn) userMenuBtn.style.display = 'none';
+    }
+  }
+  updateAuthUI();
+</script>
 </body>
 </html>

@@ -6,7 +6,7 @@
   <meta name="description" content="Frequently asked questions about AI Prep Hub — how to use the platform, what topics we cover, how to prepare for AI interviews, and more." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://aiprephub.com/pages/faq.html" />
-  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <title>FAQ — Frequently Asked Questions | AI Prep Hub</title>
 
@@ -29,26 +29,34 @@
 <a href="#main-content" class="skip-link">Skip to main content</a>
 <header class="navbar">
   <nav class="nav-container">
-    <a href="/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
+    <a href="/frontend/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
     <ul class="nav-menu" id="navMenu">
-      <li><a href="/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
-      <li><a href="/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
-      <li><a href="/pages/blog.html" class="nav-link">Blog</a></li>
-      <li><a href="/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
+      <li><a href="/frontend/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
+      <li><a href="/frontend/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
+      <li><a href="/frontend/pages/blog.html" class="nav-link">Blog</a></li>
+      <li><a href="/frontend/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
     </ul>
+    <div style="margin-left: auto; display: flex; gap: 0.5rem;">
+      <a href="/frontend/pages/login.html" id="signInBtn" class="btn btn-secondary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign In</a>
+      <a href="/frontend/pages/register.html" id="signUpBtn" class="btn btn-primary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign Up</a>
+      <div id="userMenuBtn" style="display: none; align-items: center; gap: 1rem; padding: 0 1rem;">
+        <span id="userNameDisplay" style="color: var(--text); font-size: .9rem;"></span>
+        <button id="logoutBtn" style="background: transparent; color: var(--text-muted); cursor: pointer; font-size: .85rem; padding: .5rem 0.75rem; border-radius: 4px; transition: all .2s;" onmouseover="this.style.background='rgba(255,255,255,.07)'" onmouseout="this.style.background='transparent'">Logout</button>
+      </div>
+    </div>
   </nav>
 </header>
 
 <main id="main-content">
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-    <ol class="breadcrumb"><li><a href="/">Home</a></li><li aria-hidden="true">›</li><li aria-current="page">FAQ</li></ol>
+    <ol class="breadcrumb"><li><a href="/frontend/">Home</a></li><li aria-hidden="true">›</li><li aria-current="page">FAQ</li></ol>
   </nav>
 
   <section class="page-header">
     <div class="container">
       <h1 class="page-title">Frequently Asked Questions</h1>
-      <p class="page-subtitle">Everything you need to know about AI Prep Hub. Can't find your answer? <a href="/pages/contact.html" style="color:var(--color-primary-light)">Contact us →</a></p>
+      <p class="page-subtitle">Everything you need to know about AI Prep Hub. Can't find your answer? <a href="/frontend/pages/contact.html" style="color:var(--color-primary-light)">Contact us →</a></p>
     </div>
   </section>
 
@@ -86,7 +94,7 @@
 
           <div class="faq-item" role="listitem">
             <button class="faq-question" aria-expanded="false" aria-controls="faq-g4">Is AI Prep Hub affiliated with Google, Amazon, or other companies?<span class="faq-icon" aria-hidden="true">+</span></button>
-            <div class="faq-answer" id="faq-g4" hidden><p>No. AI Prep Hub is an independent educational platform. We are not affiliated with, endorsed by, or connected to any specific company. Interview questions and roadmaps are based on publicly available information and community reports. See our <a href="/pages/disclaimer.html">Disclaimer</a> for full details.</p></div>
+            <div class="faq-answer" id="faq-g4" hidden><p>No. AI Prep Hub is an independent educational platform. We are not affiliated with, endorsed by, or connected to any specific company. Interview questions and roadmaps are based on publicly available information and community reports. See our <a href="/frontend/pages/disclaimer.html">Disclaimer</a> for full details.</p></div>
           </div>
 
         </div>
@@ -99,7 +107,7 @@
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false" aria-controls="faq-p1">How should I start preparing for AI interviews?<span class="faq-icon" aria-hidden="true">+</span></button>
-            <div class="faq-answer" id="faq-p1" hidden><p>Follow this proven sequence: (1) Choose your target role and follow the corresponding <a href="/pages/ai-roadmaps.html">AI Roadmap</a>. (2) Study interview questions by topic, starting with your weakest areas. (3) Build 2–3 portfolio projects from our <a href="/pages/ai-projects.html">AI Projects</a> section. (4) Practice with <a href="/pages/mock-interview.html">Mock Interviews</a> until you can answer confidently. (5) Optimize your resume using our <a href="/pages/resume-ats.html">Resume & ATS</a> guide.</p></div>
+            <div class="faq-answer" id="faq-p1" hidden><p>Follow this proven sequence: (1) Choose your target role and follow the corresponding <a href="/frontend/pages/ai-roadmaps.html">AI Roadmap</a>. (2) Study interview questions by topic, starting with your weakest areas. (3) Build 2–3 portfolio projects from our <a href="/frontend/pages/ai-projects.html">AI Projects</a> section. (4) Practice with <a href="/frontend/pages/mock-interview.html">Mock Interviews</a> until you can answer confidently. (5) Optimize your resume using our <a href="/frontend/pages/resume-ats.html">Resume & ATS</a> guide.</p></div>
           </div>
 
           <div class="faq-item">
@@ -109,7 +117,7 @@
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false" aria-controls="faq-p3">What Python knowledge do I need for AI interviews?<span class="faq-icon" aria-hidden="true">+</span></button>
-            <div class="faq-answer" id="faq-p3" hidden><p>At minimum: Python syntax, data structures (lists, dicts, sets), functions, OOP, file I/O, and error handling. For AI roles, also: NumPy, Pandas, Matplotlib, and familiarity with Scikit-learn, PyTorch, or TensorFlow. Our <a href="/pages/python-for-ai.html">Python for AI guide</a> covers all of this systematically.</p></div>
+            <div class="faq-answer" id="faq-p3" hidden><p>At minimum: Python syntax, data structures (lists, dicts, sets), functions, OOP, file I/O, and error handling. For AI roles, also: NumPy, Pandas, Matplotlib, and familiarity with Scikit-learn, PyTorch, or TensorFlow. Our <a href="/frontend/pages/python-for-ai.html">Python for AI guide</a> covers all of this systematically.</p></div>
           </div>
 
           <div class="faq-item">
@@ -132,12 +140,12 @@
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false" aria-controls="faq-c2">I found an incorrect answer. How do I report it?<span class="faq-icon" aria-hidden="true">+</span></button>
-            <div class="faq-answer" id="faq-c2" hidden><p>Please use our <a href="/pages/contact.html">Contact form</a> and select "Report an Error." Include the question, what you believe is incorrect, and the correct information with a source if possible. We review all reports and typically fix confirmed errors within 48 hours.</p></div>
+            <div class="faq-answer" id="faq-c2" hidden><p>Please use our <a href="/frontend/pages/contact.html">Contact form</a> and select "Report an Error." Include the question, what you believe is incorrect, and the correct information with a source if possible. We review all reports and typically fix confirmed errors within 48 hours.</p></div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false" aria-controls="faq-c3">Can I suggest new interview questions or topics?<span class="faq-icon" aria-hidden="true">+</span></button>
-            <div class="faq-answer" id="faq-c3" hidden><p>Absolutely! We love community suggestions. Use the <a href="/pages/contact.html">Contact form</a> and select "Content Suggestion." If we publish your suggested question, we'll mention your name in the contribution credits (with your permission).</p></div>
+            <div class="faq-answer" id="faq-c3" hidden><p>Absolutely! We love community suggestions. Use the <a href="/frontend/pages/contact.html">Contact form</a> and select "Content Suggestion." If we publish your suggested question, we'll mention your name in the contribution credits (with your permission).</p></div>
           </div>
 
         </div>
@@ -185,7 +193,7 @@
     <div class="faq-cta">
       <h2>Still have a question?</h2>
       <p>We're happy to help. Reach out via our contact form and we'll respond within 24–48 hours.</p>
-      <a href="/pages/contact.html" class="btn btn-primary btn-lg">Contact Us →</a>
+      <a href="/frontend/pages/contact.html" class="btn btn-primary btn-lg">Contact Us →</a>
     </div>
 
   </div>
@@ -194,7 +202,7 @@
 <footer class="footer">
   <div class="container">
     <div class="footer-bottom" style="border-top:none;padding-top:0;margin-top:2rem;">
-      <p>© 2025 AI Prep Hub. <a href="/pages/privacy-policy.html">Privacy</a> · <a href="/pages/terms.html">Terms</a> · <a href="/pages/disclaimer.html">Disclaimer</a></p>
+      <p>© 2025 AI Prep Hub. <a href="/frontend/pages/privacy-policy.html">Privacy</a> · <a href="/frontend/pages/terms.html">Terms</a> · <a href="/frontend/pages/disclaimer.html">Disclaimer</a></p>
     </div>
   </div>
 </footer>
@@ -255,6 +263,35 @@ document.querySelectorAll('.faq-question').forEach(q => {
   });
 });
 </script>
-<script src="/assets/js/main.js" defer></script>
+<script src="/frontend/assets/js/main.js" defer></script>
+<script>
+  function updateAuthUI() {
+    const currentUser = JSON.parse(localStorage.getItem('aiprephub_currentUser'));
+    const signInBtn = document.getElementById('signInBtn');
+    const signUpBtn = document.getElementById('signUpBtn');
+    const userMenuBtn = document.getElementById('userMenuBtn');
+    const userNameDisplay = document.getElementById('userNameDisplay');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    if (currentUser) {
+      if (signInBtn) signInBtn.style.display = 'none';
+      if (signUpBtn) signUpBtn.style.display = 'none';
+      if (userMenuBtn) userMenuBtn.style.display = 'flex';
+      if (userNameDisplay) userNameDisplay.innerText = `👤 ${currentUser.fullName.split(' ')[0]}`;
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.removeItem('aiprephub_currentUser');
+          window.location.reload();
+        });
+      }
+    } else {
+      if (signInBtn) signInBtn.style.display = 'block';
+      if (signUpBtn) signUpBtn.style.display = 'block';
+      if (userMenuBtn) userMenuBtn.style.display = 'none';
+    }
+  }
+  updateAuthUI();
+</script>
 </body>
 </html>

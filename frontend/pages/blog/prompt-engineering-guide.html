@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Prompt Engineering Guide: Learn chain-of-thought, few-shot prompting, RAG and more. Real examples with ChatGPT, Claude, and GPT-4." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://aiprephub.com/pages/blog/prompt-engineering-guide.html" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <title>Prompt Engineering Guide: From Zero to Expert | AI Prep Hub</title>
+</head>
+<body>
+<header class="navbar">
+  <nav class="nav-container" aria-label="Main navigation">
+    <a href="/frontend/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="/frontend/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
+      <li><a href="/frontend/pages/blog.html" class="nav-link" aria-current="page">Blog</a></li>
+      <li><a href="/frontend/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
+    </ul>
+    <div style="margin-left: auto; display: flex; gap: 0.5rem;">
+      <a href="/frontend/pages/login.html" id="signInBtn" class="btn btn-secondary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign In</a>
+      <a href="/frontend/pages/register.html" id="signUpBtn" class="btn btn-primary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign Up</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">Prompt Engineering Guide: From Zero to Expert (Practical Examples)</h1>
+      <p class="page-subtitle">Master prompt engineering techniques including chain-of-thought, few-shot prompting, and RAG with real examples.</p>
+    </div>
+  </section>
+
+  <article class="blog-content">
+    <div class="container" style="max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem;">
+      <div class="blog-article">
+        <h2>Introduction to Prompt Engineering</h2>
+        <p>Prompt engineering is the art of crafting effective prompts to get the best responses from large language models like ChatGPT, Claude, and GPT-4.</p>
+        
+        <h3>Chain-of-Thought Prompting</h3>
+        <p>Chain-of-thought prompting improves reasoning by encouraging models to break down problems step-by-step before providing answers.</p>
+        <div class="code-block">
+          <pre><code>Prompt: Let's think step by step.
+Q: If there are 3 red balls and 2 blue balls...
+A: Let me work through this:
+   1. Count red balls...
+   2. Count blue balls...
+   3. Calculate total...</code></pre>
+        </div>
+
+        <h3>Few-Shot Prompting</h3>
+        <p>Few-shot prompting provides examples before asking the model to solve a new problem, improving context and accuracy.</p>
+
+        <h3>Retrieval-Augmented Generation (RAG)</h3>
+        <p>RAG combines document retrieval with generation to provide accurate, sourced responses based on external knowledge bases.</p>
+
+        <h3>Best Practices</h3>
+        <ul class="answer-list">
+          <li>Be specific and clear in your requests</li>
+          <li>Use appropriate tone and style</li>
+          <li>Provide context when needed</li>
+          <li>Ask for structured outputs (JSON, lists, etc.)</li>
+          <li>Include examples for better results</li>
+        </ul>
+
+        <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border);" />
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Last updated: Apr 5, 2025</p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p style="color: var(--text-muted);">&copy; 2025 AI Prep Hub. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

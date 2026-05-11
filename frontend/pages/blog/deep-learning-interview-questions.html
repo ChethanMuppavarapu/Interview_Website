@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="30 Deep Learning Interview Questions with detailed answers covering neural networks, CNNs, RNNs, transformers, and more." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://aiprephub.com/pages/blog/deep-learning-interview-questions.html" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <title>30 Deep Learning Interview Questions With Answers | AI Prep Hub</title>
+</head>
+<body>
+<header class="navbar">
+  <nav class="nav-container" aria-label="Main navigation">
+    <a href="/frontend/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="/frontend/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
+      <li><a href="/frontend/pages/blog.html" class="nav-link" aria-current="page">Blog</a></li>
+      <li><a href="/frontend/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
+    </ul>
+    <div style="margin-left: auto; display: flex; gap: 0.5rem;">
+      <a href="/frontend/pages/login.html" id="signInBtn" class="btn btn-secondary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign In</a>
+      <a href="/frontend/pages/register.html" id="signUpBtn" class="btn btn-primary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign Up</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">30 Deep Learning Interview Questions (With Detailed Answers)</h1>
+      <p class="page-subtitle">Master neural networks, CNNs, RNNs, transformers, and advanced deep learning concepts.</p>
+    </div>
+  </section>
+
+  <article class="blog-content">
+    <div class="container" style="max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem;">
+      <div class="blog-article">
+        <h2>Deep Learning Fundamentals</h2>
+        <p>Deep learning is a subset of machine learning that uses neural networks with multiple layers to learn from data.</p>
+        
+        <h3>Neural Networks Basics</h3>
+        <p>Understand the foundation: neurons, layers, activation functions, and backpropagation.</p>
+        <div class="code-block">
+          <pre><code>import torch
+import torch.nn as nn
+
+# Simple neural network
+model = nn.Sequential(
+    nn.Linear(784, 128),
+    nn.ReLU(),
+    nn.Linear(128, 10)
+)</code></pre>
+        </div>
+
+        <h3>Convolutional Neural Networks (CNNs)</h3>
+        <p>CNNs are specialized for image processing with convolutional layers, pooling, and feature maps.</p>
+
+        <h3>Recurrent Neural Networks (RNNs)</h3>
+        <p>RNNs process sequential data using hidden states and are used for text, time series, and audio.</p>
+
+        <h3>Transformers and Attention</h3>
+        <p>Transformers revolutionized NLP with self-attention mechanisms, enabling models like BERT and GPT.</p>
+
+        <h3>Common Interview Topics</h3>
+        <ul class="answer-list">
+          <li>Backpropagation and gradient descent</li>
+          <li>Vanishing/exploding gradients</li>
+          <li>Batch normalization and layer normalization</li>
+          <li>Dropout and regularization techniques</li>
+          <li>Transfer learning and fine-tuning</li>
+          <li>Loss functions and optimization algorithms</li>
+        </ul>
+
+        <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border);" />
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Last updated: Apr 15, 2025</p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p style="color: var(--text-muted);">&copy; 2025 AI Prep Hub. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

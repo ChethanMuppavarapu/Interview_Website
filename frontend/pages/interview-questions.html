@@ -6,8 +6,8 @@
   <meta name="description" content="500+ AI and Machine Learning interview questions with detailed answers. Covers Python, ML, Deep Learning, NLP, FastAPI. Filter by beginner, intermediate, advanced." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://aiprephub.com/pages/interview-questions.html" />
-  <link rel="stylesheet" href="/assets/css/main.css" />
-  <link rel="stylesheet" href="/assets/css/interview.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/interview.css" />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <title>AI & ML Interview Questions (500+ Q&A) | AI Prep Hub</title>
 
@@ -30,15 +30,23 @@
 <!-- NAVBAR (same as index) -->
 <header class="navbar">
   <nav class="nav-container" aria-label="Main navigation">
-    <a href="/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
+    <a href="/frontend/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
     <ul class="nav-menu" id="navMenu">
-      <li><a href="/pages/interview-questions.html" class="nav-link" aria-current="page">Interview Prep</a></li>
-      <li><a href="/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
-      <li><a href="/pages/coding-practice.html" class="nav-link">Coding</a></li>
-      <li><a href="/pages/blog.html" class="nav-link">Blog</a></li>
-      <li><a href="/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
+      <li><a href="/frontend/pages/interview-questions.html" class="nav-link" aria-current="page">Interview Prep</a></li>
+      <li><a href="/frontend/pages/ai-roadmaps.html" class="nav-link">Roadmaps</a></li>
+      <li><a href="/frontend/pages/coding-practice.html" class="nav-link">Coding</a></li>
+      <li><a href="/frontend/pages/blog.html" class="nav-link">Blog</a></li>
+      <li><a href="/frontend/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
     </ul>
+    <div style="margin-left: auto; display: flex; gap: 0.5rem;">
+      <a href="/frontend/pages/login.html" id="signInBtn" class="btn btn-secondary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign In</a>
+      <a href="/frontend/pages/register.html" id="signUpBtn" class="btn btn-primary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign Up</a>
+      <div id="userMenuBtn" style="display: none; align-items: center; gap: 1rem; padding: 0 1rem;">
+        <span id="userNameDisplay" style="color: var(--text); font-size: .9rem;"></span>
+        <button id="logoutBtn" style="background: transparent; color: var(--text-muted); cursor: pointer; font-size: .85rem; padding: .5rem 0.75rem; border-radius: 4px; transition: all .2s;" onmouseover="this.style.background='rgba(255,255,255,.07)'" onmouseout="this.style.background='transparent'">Logout</button>
+      </div>
+    </div>
   </nav>
 </header>
 
@@ -46,7 +54,7 @@
   <!-- BREADCRUMB -->
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
     <ol class="breadcrumb" role="list">
-      <li><a href="/">Home</a></li>
+      <li><a href="/frontend/">Home</a></li>
       <li aria-hidden="true">›</li>
       <li aria-current="page">Interview Questions</li>
     </ol>
@@ -104,10 +112,10 @@
       <div class="questions-list" role="list" aria-label="Interview questions">
 
         <!-- Python Questions -->
-        <div class="topic-group">
+        <div class="topic-group" data-topic="python">
           <h2 class="topic-group-title">🐍 Python Questions</h2>
 
-          <article class="question-card" data-level="beginner" role="listitem">
+          <article class="question-card" data-level="beginner" data-topic="python" role="listitem">
             <div class="question-header">
               <span class="difficulty-badge beginner">Beginner</span>
               <span class="question-number">Q1</span>
@@ -131,7 +139,7 @@ my_tuple = (1, 2, 3)
             </div>
           </article>
 
-          <article class="question-card" data-level="intermediate" role="listitem">
+          <article class="question-card" data-level="intermediate" data-topic="python" role="listitem">
             <div class="question-header">
               <span class="difficulty-badge intermediate">Intermediate</span>
               <span class="question-number">Q2</span>
@@ -152,7 +160,7 @@ my_tuple = (1, 2, 3)
             </div>
           </article>
 
-          <article class="question-card" data-level="advanced" role="listitem">
+          <article class="question-card" data-level="advanced" data-topic="python" role="listitem">
             <div class="question-header">
               <span class="difficulty-badge advanced">Advanced</span>
               <span class="question-number">Q3</span>
@@ -174,10 +182,10 @@ my_tuple = (1, 2, 3)
         </div>
 
         <!-- Machine Learning Questions -->
-        <div class="topic-group">
+        <div class="topic-group" data-topic="machine-learning">
           <h2 class="topic-group-title">🤖 Machine Learning Questions</h2>
 
-          <article class="question-card" data-level="beginner" role="listitem">
+          <article class="question-card" data-level="beginner" data-topic="machine-learning" role="listitem">
             <div class="question-header">
               <span class="difficulty-badge beginner">Beginner</span>
               <span class="question-number">Q4</span>
@@ -194,7 +202,7 @@ my_tuple = (1, 2, 3)
             </div>
           </article>
 
-          <article class="question-card" data-level="intermediate" role="listitem">
+          <article class="question-card" data-level="intermediate" data-topic="machine-learning" role="listitem">
             <div class="question-header">
               <span class="difficulty-badge intermediate">Intermediate</span>
               <span class="question-number">Q5</span>
@@ -215,7 +223,7 @@ my_tuple = (1, 2, 3)
             </div>
           </article>
 
-          <article class="question-card" data-level="advanced" role="listitem">
+          <article class="question-card" data-level="advanced" data-topic="machine-learning" role="listitem">
             <div class="question-header">
               <span class="difficulty-badge advanced">Advanced</span>
               <span class="question-number">Q6</span>
@@ -237,10 +245,10 @@ my_tuple = (1, 2, 3)
         </div>
 
         <!-- Deep Learning Questions -->
-        <div class="topic-group">
+        <div class="topic-group" data-topic="deep-learning">
           <h2 class="topic-group-title">🧠 Deep Learning Questions</h2>
 
-          <article class="question-card" data-level="beginner" role="listitem">
+          <article class="question-card" data-level="beginner" data-topic="deep-learning" role="listitem">
             <div class="question-header">
               <span class="difficulty-badge beginner">Beginner</span>
               <span class="question-number">Q7</span>
@@ -261,7 +269,7 @@ my_tuple = (1, 2, 3)
             </div>
           </article>
 
-          <article class="question-card" data-level="intermediate" role="listitem">
+          <article class="question-card" data-level="intermediate" data-topic="deep-learning" role="listitem">
             <div class="question-header">
               <span class="difficulty-badge intermediate">Intermediate</span>
               <span class="question-number">Q8</span>
@@ -288,9 +296,60 @@ my_tuple = (1, 2, 3)
       </div><!-- end questions-list -->
 
       <div class="load-more-section">
-        <p class="load-more-note">Showing sample questions. Sign up to access all 500+ questions.</p>
-        <a href="/pages/register.html" class="btn btn-primary">Access All Questions Free →</a>
+        <p class="load-more-note">Showing sample questions. Sign up to access all 500+ questions and features.</p>
+        <div id="accessButtonContainer">
+          <a href="/frontend/pages/register.html" id="accessAllBtn" class="btn btn-primary">Sign Up to Access All Questions →</a>
+          <button id="accessAllLoggedBtn" style="display: none;" class="btn btn-primary" disabled style="cursor: not-allowed; opacity: 0.7;">✅ You have access to all questions</button>
+        </div>
       </div>
+
+      <!-- USER QUESTION SUBMISSION SECTION -->
+      <section class="user-questions-section" style="margin-top: 3rem; padding: 2rem; background: rgba(124,58,237,.08); border: 1px solid rgba(124,58,237,.2); border-radius: 18px;">
+        <h2 style="margin-bottom: 1rem; color: var(--text);">📝 Share Your Question</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Can't find your question? Post it here! Your contribution helps the entire AI learning community. After moderation, it will appear in our collection.</p>
+        
+        <form id="submitQuestionForm" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div>
+            <label for="questionTopic" style="display: block; color: var(--text); font-weight: 600; margin-bottom: 0.5rem;">Topic *</label>
+            <select id="questionTopic" required style="width: 100%; padding: 0.75rem; background: var(--bg-input); border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-family: var(--font-sans);">
+              <option value="">Select a topic</option>
+              <option value="python">Python</option>
+              <option value="machine-learning">Machine Learning</option>
+              <option value="deep-learning">Deep Learning</option>
+              <option value="nlp">NLP</option>
+              <option value="fastapi">FastAPI</option>
+              <option value="data-science">Data Science</option>
+              <option value="llm">LLMs</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="questionText" style="display: block; color: var(--text); font-weight: 600; margin-bottom: 0.5rem;">Question *</label>
+            <input type="text" id="questionText" placeholder="What is your question?" required style="width: 100%; padding: 0.75rem; background: var(--bg-input); border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-family: var(--font-sans);" />
+          </div>
+
+          <div>
+            <label for="answerText" style="display: block; color: var(--text); font-weight: 600; margin-bottom: 0.5rem;">Your Answer (Optional)</label>
+            <textarea id="answerText" placeholder="Share your answer or solution..." rows="5" style="width: 100%; padding: 0.75rem; background: var(--bg-input); border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-family: var(--font-sans); resize: vertical;"></textarea>
+          </div>
+
+          <div>
+            <label for="userName" style="display: block; color: var(--text); font-weight: 600; margin-bottom: 0.5rem;">Your Name (Optional)</label>
+            <input type="text" id="userName" placeholder="Your name (will be visible if you wish)" style="width: 100%; padding: 0.75rem; background: var(--bg-input); border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-family: var(--font-sans);" />
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Submit Question →</button>
+        </form>
+
+        <div id="submitMessage" style="margin-top: 1rem; display: none; padding: 1rem; background: rgba(16,185,129,.1); border: 1px solid rgba(16,185,129,.3); border-radius: 8px; color: var(--emerald); font-weight: 600;"></div>
+      </section>
+
+      <!-- SUBMITTED QUESTIONS SECTION -->
+      <section id="submittedQuestionsSection" class="submitted-questions" style="margin-top: 3rem; display: none;">
+        <h2 style="color: var(--text); margin-bottom: 1.5rem;">🌟 Community Questions</h2>
+        <div id="submittedQuestionsList" class="questions-list" role="list" aria-label="Community submitted questions"></div>
+      </section>
     </div><!-- end questions-main -->
   </div><!-- end interview-layout -->
 </main>
@@ -299,11 +358,230 @@ my_tuple = (1, 2, 3)
 <footer class="footer">
   <div class="container">
     <div class="footer-bottom" style="border-top: none; padding-top: 0;">
-      <p>© 2025 AI Prep Hub. <a href="/pages/privacy-policy.html">Privacy Policy</a> · <a href="/pages/terms.html">Terms</a> · <a href="/pages/disclaimer.html">Disclaimer</a></p>
+      <p>© 2025 AI Prep Hub. <a href="/frontend/pages/privacy-policy.html">Privacy Policy</a> · <a href="/frontend/pages/terms.html">Terms</a> · <a href="/frontend/pages/disclaimer.html">Disclaimer</a></p>
     </div>
   </div>
 </footer>
 
-<script src="/assets/js/main.js" defer></script>
+<script src="/frontend/assets/js/main.js" defer></script>
+<script>
+  // ===== AUTHENTICATION UI =====
+  function updateAuthUI() {
+    const currentUser = JSON.parse(localStorage.getItem('aiprephub_currentUser'));
+    const signInBtn = document.getElementById('signInBtn');
+    const signUpBtn = document.getElementById('signUpBtn');
+    const userMenuBtn = document.getElementById('userMenuBtn');
+    const userNameDisplay = document.getElementById('userNameDisplay');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const accessAllBtn = document.getElementById('accessAllBtn');
+    const accessAllLoggedBtn = document.getElementById('accessAllLoggedBtn');
+
+    if (currentUser) {
+      // User is logged in
+      if (signInBtn) signInBtn.style.display = 'none';
+      if (signUpBtn) signUpBtn.style.display = 'none';
+      if (userMenuBtn) userMenuBtn.style.display = 'flex';
+      if (userNameDisplay) userNameDisplay.innerText = `👤 ${currentUser.fullName.split(' ')[0]}`;
+      if (accessAllBtn) accessAllBtn.style.display = 'none';
+      if (accessAllLoggedBtn) accessAllLoggedBtn.style.display = 'block';
+      
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.removeItem('aiprephub_currentUser');
+          window.location.reload();
+        });
+      }
+    } else {
+      // User is not logged in
+      if (signInBtn) signInBtn.style.display = 'block';
+      if (signUpBtn) signUpBtn.style.display = 'block';
+      if (userMenuBtn) userMenuBtn.style.display = 'none';
+      if (accessAllBtn) accessAllBtn.style.display = 'block';
+      if (accessAllLoggedBtn) accessAllLoggedBtn.style.display = 'none';
+    }
+  }
+
+  updateAuthUI();
+
+  // ===== TOPIC FILTERING =====
+  document.querySelectorAll('.topic-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const topic = this.dataset.topic;
+      const url = new URL(window.location);
+      url.searchParams.set('topic', topic);
+      window.history.pushState({}, '', url);
+      filterByTopic(topic);
+    });
+  });
+
+  function filterByTopic(topic) {
+    const groups = document.querySelectorAll('.topic-group');
+    let visibleCount = 0;
+
+    groups.forEach(group => {
+      const groupTopic = group.dataset.topic;
+      
+      if (topic === 'all') {
+        group.style.display = 'block';
+        const cards = group.querySelectorAll('.question-card');
+        cards.forEach(card => card.style.display = 'block');
+        visibleCount += cards.length;
+      } else if (groupTopic === topic) {
+        group.style.display = 'block';
+        const cards = group.querySelectorAll('.question-card');
+        cards.forEach(card => card.style.display = 'block');
+        visibleCount += cards.length;
+      } else {
+        group.style.display = 'none';
+      }
+    });
+
+    // Update active link
+    document.querySelectorAll('.topic-link').forEach(link => {
+      link.classList.remove('active');
+      if (link.dataset.topic === topic) {
+        link.classList.add('active');
+      }
+    });
+
+    document.getElementById('resultCount').innerText = 
+      visibleCount > 0 ? `Showing ${visibleCount} questions on this topic` : 'No questions found';
+  }
+
+  // Check URL for initial topic filter
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialTopic = urlParams.get('topic') || 'all';
+  if (initialTopic !== 'all') {
+    filterByTopic(initialTopic);
+  }
+
+  // ===== QUESTION SUBMISSION =====
+  const submitForm = document.getElementById('submitQuestionForm');
+  const submitMessage = document.getElementById('submitMessage');
+  const submittedQuestionsSection = document.getElementById('submittedQuestionsSection');
+  const submittedQuestionsList = document.getElementById('submittedQuestionsList');
+
+  // Load submitted questions from localStorage
+  function loadSubmittedQuestions() {
+    const stored = localStorage.getItem('aiprephub_submitted_questions');
+    return stored ? JSON.parse(stored) : [];
+  }
+
+  function saveSubmittedQuestions(questions) {
+    localStorage.setItem('aiprephub_submitted_questions', JSON.stringify(questions));
+  }
+
+  function displaySubmittedQuestions() {
+    const questions = loadSubmittedQuestions();
+    if (questions.length === 0) {
+      submittedQuestionsSection.style.display = 'none';
+      return;
+    }
+
+    submittedQuestionsSection.style.display = 'block';
+    submittedQuestionsList.innerHTML = '';
+
+    questions.forEach((q, index) => {
+      const card = document.createElement('article');
+      card.className = 'question-card';
+      card.setAttribute('role', 'listitem');
+      card.style.borderLeft = '4px solid var(--emerald)';
+      
+      card.innerHTML = `
+        <div class="question-header">
+          <span class="difficulty-badge" style="background: rgba(16,185,129,.2); color: var(--emerald);">Community</span>
+          <span class="question-number">Q${questions.length - index}</span>
+        </div>
+        <h3 class="qa-question-text">${q.question}</h3>
+        ${q.answer ? `<button class="qa-question" aria-expanded="false" aria-controls="community-q-${index}">
+          Show Answer <span class="toggle-icon" aria-hidden="true">▾</span>
+        </button>
+        <div class="qa-answer" id="community-q-${index}" hidden>
+          <p>${q.answer.replace(/\n/g, '<br>')}</p>
+        </div>` : ''}
+        <p style="font-size: 0.85rem; color: var(--text-subtle); margin-top: 1rem;">
+          <strong>Category:</strong> ${q.topic} | <strong>Submitted by:</strong> ${q.userName || 'Anonymous'}
+        </p>
+      `;
+
+      submittedQuestionsList.appendChild(card);
+
+      // Add toggle functionality
+      const btn = card.querySelector('.qa-question');
+      if (btn) {
+        btn.addEventListener('click', function() {
+          const answer = document.getElementById(`community-q-${index}`);
+          const isExpanded = this.getAttribute('aria-expanded') === 'true';
+          this.setAttribute('aria-expanded', !isExpanded);
+          answer.hidden = isExpanded;
+        });
+      }
+    });
+  }
+
+  // Handle form submission
+  submitForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const topic = document.getElementById('questionTopic').value;
+    const question = document.getElementById('questionText').value.trim();
+    const answer = document.getElementById('answerText').value.trim();
+    const userName = document.getElementById('userName').value.trim() || 'Anonymous';
+
+    if (!topic || !question) {
+      submitMessage.style.display = 'block';
+      submitMessage.style.background = 'rgba(239,68,68,.1)';
+      submitMessage.style.color = 'var(--pink)';
+      submitMessage.innerText = '❌ Please fill in all required fields';
+      return;
+    }
+
+    // Add new question
+    const questions = loadSubmittedQuestions();
+    questions.push({
+      topic: topic.charAt(0).toUpperCase() + topic.slice(1).replace('-', ' '),
+      question: question,
+      answer: answer,
+      userName: userName,
+      timestamp: new Date().toISOString()
+    });
+    saveSubmittedQuestions(questions);
+
+    // Show success message
+    submitMessage.style.display = 'block';
+    submitMessage.style.background = 'rgba(16,185,129,.1)';
+    submitMessage.style.color = 'var(--emerald)';
+    submitMessage.innerText = '✅ Thank you! Your question has been added and will help others learn. 🎉';
+
+    // Reset form
+    submitForm.reset();
+
+    // Display submitted questions
+    displaySubmittedQuestions();
+
+    // Hide message after 4 seconds
+    setTimeout(() => {
+      submitMessage.style.display = 'none';
+    }, 4000);
+  });
+
+  // Display submitted questions on page load
+  displaySubmittedQuestions();
+
+  // Handle question expand/collapse
+  document.querySelectorAll('.qa-question').forEach(button => {
+    button.addEventListener('click', function() {
+      const answerId = this.getAttribute('aria-controls');
+      const answer = document.getElementById(answerId);
+      if (!answer) return;
+      
+      const isExpanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', !isExpanded);
+      answer.hidden = isExpanded;
+    });
+  });
+</script>
 </body>
 </html>

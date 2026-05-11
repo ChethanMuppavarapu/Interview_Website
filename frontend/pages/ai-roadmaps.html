@@ -6,7 +6,7 @@
   <meta name="description" content="Complete AI and ML learning roadmaps for 2025. Step-by-step paths for AI Engineer, ML Engineer, Data Scientist, Prompt Engineer. Free visual roadmaps." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://aiprephub.com/pages/ai-roadmaps.html" />
-  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <title>AI & ML Roadmaps 2025 — Step-by-Step Learning Paths | AI Prep Hub</title>
 
@@ -27,22 +27,30 @@
 
 <header class="navbar">
   <nav class="nav-container" aria-label="Main navigation">
-    <a href="/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
+    <a href="/frontend/" class="nav-logo"><span class="logo-icon" aria-hidden="true">⬡</span><span class="logo-text">AI Prep <span class="logo-accent">Hub</span></span></a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
     <ul class="nav-menu" id="navMenu">
-      <li><a href="/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
-      <li><a href="/pages/ai-roadmaps.html" class="nav-link" aria-current="page">Roadmaps</a></li>
-      <li><a href="/pages/coding-practice.html" class="nav-link">Coding</a></li>
-      <li><a href="/pages/blog.html" class="nav-link">Blog</a></li>
-      <li><a href="/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
+      <li><a href="/frontend/pages/interview-questions.html" class="nav-link">Interview Prep</a></li>
+      <li><a href="/frontend/pages/ai-roadmaps.html" class="nav-link" aria-current="page">Roadmaps</a></li>
+      <li><a href="/frontend/pages/coding-practice.html" class="nav-link">Coding</a></li>
+      <li><a href="/frontend/pages/blog.html" class="nav-link">Blog</a></li>
+      <li><a href="/frontend/pages/mock-interview.html" class="nav-link nav-cta">Mock Interview</a></li>
     </ul>
+    <div style="margin-left: auto; display: flex; gap: 0.5rem;">
+      <a href="/frontend/pages/login.html" id="signInBtn" class="btn btn-secondary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign In</a>
+      <a href="/frontend/pages/register.html" id="signUpBtn" class="btn btn-primary" style="padding: .45rem 1.1rem; font-size: .9rem;">Sign Up</a>
+      <div id="userMenuBtn" style="display: none; align-items: center; gap: 1rem; padding: 0 1rem;">
+        <span id="userNameDisplay" style="color: var(--text); font-size: .9rem;"></span>
+        <button id="logoutBtn" style="background: transparent; color: var(--text-muted); cursor: pointer; font-size: .85rem; padding: .5rem 0.75rem; border-radius: 4px; transition: all .2s;" onmouseover="this.style.background='rgba(255,255,255,.07)'" onmouseout="this.style.background='transparent'">Logout</button>
+      </div>
+    </div>
   </nav>
 </header>
 
 <main id="main-content">
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
     <ol class="breadcrumb" role="list">
-      <li><a href="/">Home</a></li><li aria-hidden="true">›</li>
+      <li><a href="/frontend/">Home</a></li><li aria-hidden="true">›</li>
       <li aria-current="page">AI Roadmaps</li>
     </ol>
   </nav>
@@ -93,7 +101,7 @@
                   <div class="step-resources">
                     <span class="resource-label">Resources:</span>
                     <a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer" class="resource-link">Official Python Tutorial</a>
-                    <a href="/pages/python-for-ai.html" class="resource-link">Our Python Guide</a>
+                    <a href="/frontend/pages/python-for-ai.html" class="resource-link">Our Python Guide</a>
                   </div>
                   <div class="step-duration">⏱ 3–4 weeks</div>
                 </div>
@@ -174,7 +182,7 @@
                   <p class="step-desc">OpenAI API, Claude API, prompt engineering, function calling, embeddings, RAG (Retrieval-Augmented Generation).</p>
                   <div class="step-resources">
                     <span class="resource-label">Resources:</span>
-                    <a href="/pages/prompt-engineering.html" class="resource-link">Prompt Engineering Guide</a>
+                    <a href="/frontend/pages/prompt-engineering.html" class="resource-link">Prompt Engineering Guide</a>
                   </div>
                   <div class="step-duration">⏱ 3–4 weeks</div>
                 </div>
@@ -221,7 +229,7 @@
                   <p class="step-desc">End-to-end AI applications: chatbots, recommendation systems, image classifiers, document Q&A systems.</p>
                   <div class="step-resources">
                     <span class="resource-label">Resources:</span>
-                    <a href="/pages/ai-projects.html" class="resource-link">AI Project Ideas</a>
+                    <a href="/frontend/pages/ai-projects.html" class="resource-link">AI Project Ideas</a>
                   </div>
                   <div class="step-duration">⏱ 4–6 weeks</div>
                 </div>
@@ -234,9 +242,9 @@
                   <p class="step-desc">Practice 500+ questions, mock interviews, system design for AI, resume optimization, LinkedIn optimization.</p>
                   <div class="step-resources">
                     <span class="resource-label">Resources:</span>
-                    <a href="/pages/interview-questions.html" class="resource-link">Interview Questions</a>
-                    <a href="/pages/mock-interview.html" class="resource-link">Mock Interview</a>
-                    <a href="/pages/resume-ats.html" class="resource-link">Resume Tips</a>
+                    <a href="/frontend/pages/interview-questions.html" class="resource-link">Interview Questions</a>
+                    <a href="/frontend/pages/mock-interview.html" class="resource-link">Mock Interview</a>
+                    <a href="/frontend/pages/resume-ats.html" class="resource-link">Resume Tips</a>
                   </div>
                   <div class="step-duration">⏱ Ongoing</div>
                 </div>
@@ -277,7 +285,7 @@
             <div class="phase-steps">
               <article class="roadmap-step"><div class="step-marker">6</div><div class="step-content"><h3 class="step-title">ML Pipelines</h3><p class="step-desc">MLflow, DVC, Airflow/Prefect. Experiment tracking, model registry.</p><div class="step-duration">⏱ 4 weeks</div></div></article>
               <article class="roadmap-step"><div class="step-marker">7</div><div class="step-content"><h3 class="step-title">Model Deployment</h3><p class="step-desc">FastAPI, Docker, Kubernetes basics, cloud deployment (AWS SageMaker / GCP Vertex AI).</p><div class="step-duration">⏱ 4 weeks</div></div></article>
-              <article class="roadmap-step milestone"><div class="step-marker milestone-marker">🎯</div><div class="step-content"><h3 class="step-title">Portfolio + Interviews</h3><p class="step-desc">2–3 end-to-end ML projects. Practice ML interview questions and system design.</p><div class="step-resources"><a href="/pages/interview-questions.html?topic=machine-learning" class="resource-link">ML Questions →</a></div><div class="step-duration">⏱ Ongoing</div></div></article>
+              <article class="roadmap-step milestone"><div class="step-marker milestone-marker">🎯</div><div class="step-content"><h3 class="step-title">Portfolio + Interviews</h3><p class="step-desc">2–3 end-to-end ML projects. Practice ML interview questions and system design.</p><div class="step-resources"><a href="/frontend/pages/interview-questions.html?topic=machine-learning" class="resource-link">ML Questions →</a></div><div class="step-duration">⏱ Ongoing</div></div></article>
             </div>
           </div>
         </div>
@@ -297,7 +305,7 @@
           </div></div>
           <div class="roadmap-phase" data-phase="3"><div class="phase-label">Phase 3 · Advanced Skills</div><div class="phase-steps">
             <article class="roadmap-step"><div class="step-marker">5</div><div class="step-content"><h3 class="step-title">A/B Testing & Causal Inference</h3><p class="step-desc">Experiment design, statistical significance, p-values, causal analysis.</p><div class="step-duration">⏱ 3 weeks</div></div></article>
-            <article class="roadmap-step milestone"><div class="step-marker milestone-marker">🎯</div><div class="step-content"><h3 class="step-title">Portfolio + Interviews</h3><p class="step-desc">3–4 data analysis projects. Practice DS interview questions, case studies.</p><div class="step-resources"><a href="/pages/interview-questions.html?topic=data-science" class="resource-link">DS Questions →</a></div><div class="step-duration">⏱ Ongoing</div></div></article>
+            <article class="roadmap-step milestone"><div class="step-marker milestone-marker">🎯</div><div class="step-content"><h3 class="step-title">Portfolio + Interviews</h3><p class="step-desc">3–4 data analysis projects. Practice DS interview questions, case studies.</p><div class="step-resources"><a href="/frontend/pages/interview-questions.html?topic=data-science" class="resource-link">DS Questions →</a></div><div class="step-duration">⏱ Ongoing</div></div></article>
           </div></div>
         </div>
       </div>
@@ -308,7 +316,7 @@
         <div class="roadmap-timeline">
           <div class="roadmap-phase" data-phase="1"><div class="phase-label">Phase 1 · LLM Fundamentals</div><div class="phase-steps">
             <article class="roadmap-step"><div class="step-marker">1</div><div class="step-content"><h3 class="step-title">How LLMs Work</h3><p class="step-desc">Transformer architecture, tokens, context windows, temperature, top-p, system prompts.</p><div class="step-duration">⏱ 2 weeks</div></div></article>
-            <article class="roadmap-step"><div class="step-marker">2</div><div class="step-content"><h3 class="step-title">Prompting Basics</h3><p class="step-desc">Zero-shot, few-shot, chain-of-thought, role prompting. Practice with ChatGPT and Claude.</p><div class="step-resources"><a href="/pages/prompt-engineering.html" class="resource-link">Our PE Guide →</a></div><div class="step-duration">⏱ 2 weeks</div></div></article>
+            <article class="roadmap-step"><div class="step-marker">2</div><div class="step-content"><h3 class="step-title">Prompting Basics</h3><p class="step-desc">Zero-shot, few-shot, chain-of-thought, role prompting. Practice with ChatGPT and Claude.</p><div class="step-resources"><a href="/frontend/pages/prompt-engineering.html" class="resource-link">Our PE Guide →</a></div><div class="step-duration">⏱ 2 weeks</div></div></article>
           </div></div>
           <div class="roadmap-phase" data-phase="2"><div class="phase-label">Phase 2 · Advanced Techniques</div><div class="phase-steps">
             <article class="roadmap-step"><div class="step-marker">3</div><div class="step-content"><h3 class="step-title">RAG & Tool Use</h3><p class="step-desc">Retrieval-Augmented Generation, function calling, agents, LangChain basics.</p><div class="step-duration">⏱ 3 weeks</div></div></article>
@@ -332,7 +340,7 @@
           </div></div>
           <div class="roadmap-phase" data-phase="3"><div class="phase-label">Phase 3 · DevOps & Scale</div><div class="phase-steps">
             <article class="roadmap-step"><div class="step-marker">5</div><div class="step-content"><h3 class="step-title">Docker & Deployment</h3><p class="step-desc">Containerization, CI/CD pipelines, cloud deployment, monitoring with Prometheus/Grafana.</p><div class="step-duration">⏱ 4 weeks</div></div></article>
-            <article class="roadmap-step milestone"><div class="step-marker milestone-marker">🎯</div><div class="step-content"><h3 class="step-title">Portfolio + Interviews</h3><p class="step-desc">Build AI-powered backend projects. Practice system design and API design interviews.</p><div class="step-resources"><a href="/pages/interview-questions.html?topic=fastapi" class="resource-link">FastAPI Questions →</a></div><div class="step-duration">⏱ Ongoing</div></div></article>
+            <article class="roadmap-step milestone"><div class="step-marker milestone-marker">🎯</div><div class="step-content"><h3 class="step-title">Portfolio + Interviews</h3><p class="step-desc">Build AI-powered backend projects. Practice system design and API design interviews.</p><div class="step-resources"><a href="/frontend/pages/interview-questions.html?topic=fastapi" class="resource-link">FastAPI Questions →</a></div><div class="step-duration">⏱ Ongoing</div></div></article>
           </div></div>
         </div>
       </div>
@@ -347,8 +355,8 @@
         <h2>Ready to Start Your Journey?</h2>
         <p>Pick your roadmap and begin preparing with 500+ interview questions, coding challenges, and mock interviews.</p>
         <div class="cta-actions">
-          <a href="/pages/interview-questions.html" class="btn btn-primary btn-lg">Practice Interview Questions →</a>
-          <a href="/pages/mock-interview.html" class="btn btn-outline btn-lg">Take a Mock Interview</a>
+          <a href="/frontend/pages/interview-questions.html" class="btn btn-primary btn-lg">Practice Interview Questions →</a>
+          <a href="/frontend/pages/mock-interview.html" class="btn btn-outline btn-lg">Take a Mock Interview</a>
         </div>
       </div>
     </div>
@@ -358,7 +366,7 @@
 <footer class="footer">
   <div class="container">
     <div class="footer-bottom" style="border-top:none;padding-top:0;">
-      <p>© 2025 AI Prep Hub. <a href="/pages/privacy-policy.html">Privacy</a> · <a href="/pages/terms.html">Terms</a> · <a href="/">Home</a></p>
+      <p>© 2025 AI Prep Hub. <a href="/frontend/pages/privacy-policy.html">Privacy</a> · <a href="/frontend/pages/terms.html">Terms</a> · <a href="/frontend/">Home</a></p>
     </div>
   </div>
 </footer>
@@ -430,6 +438,35 @@ document.querySelectorAll('.roadmap-tab').forEach(tab => {
   });
 });
 </script>
-<script src="/assets/js/main.js" defer></script>
+<script src="/frontend/assets/js/main.js" defer></script>
+<script>
+  function updateAuthUI() {
+    const currentUser = JSON.parse(localStorage.getItem('aiprephub_currentUser'));
+    const signInBtn = document.getElementById('signInBtn');
+    const signUpBtn = document.getElementById('signUpBtn');
+    const userMenuBtn = document.getElementById('userMenuBtn');
+    const userNameDisplay = document.getElementById('userNameDisplay');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    if (currentUser) {
+      if (signInBtn) signInBtn.style.display = 'none';
+      if (signUpBtn) signUpBtn.style.display = 'none';
+      if (userMenuBtn) userMenuBtn.style.display = 'flex';
+      if (userNameDisplay) userNameDisplay.innerText = `👤 ${currentUser.fullName.split(' ')[0]}`;
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.removeItem('aiprephub_currentUser');
+          window.location.reload();
+        });
+      }
+    } else {
+      if (signInBtn) signInBtn.style.display = 'block';
+      if (signUpBtn) signUpBtn.style.display = 'block';
+      if (userMenuBtn) userMenuBtn.style.display = 'none';
+    }
+  }
+  updateAuthUI();
+</script>
 </body>
 </html>
